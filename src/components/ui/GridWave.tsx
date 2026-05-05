@@ -134,7 +134,7 @@ export default function GridWave() {
       // Animate camera position based on scroll
       // Starting position: (3, 8, -0.8)
       // Ending position: (0, 4, 2) - moves closer and centers
-      camera.position.x = 3 - scrollProgress * 4;
+      camera.position.x = 3 - scrollProgress * 2;
       camera.position.y = 10 - scrollProgress * 3;
       camera.position.z = .8 + scrollProgress * 1.2;
       
