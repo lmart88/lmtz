@@ -1,31 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dark Themes */
-  --dark-primary: #F7FCFE;
-  --dark-secondary: #8DB5CA;
-  --dark-background: #0D1214;
-  --dark-border: #4A6371;
-  /* --- Aqua */
-  --accent-aqua: #5FD3C1;
-  --accent-aqua2: #0DC09A;
-  --aqua-gradient: linear-gradient(to right, var(--accent-aqua), var(--accent-aqua2));
+  /* Base Colors */
+  --foam-color: #F7FCFE;
+  --polo-blue-color: #8DB5CA;
+  --woodsmoke-color: #0E1214;
+  --blue-bayoux-color: #4A6371; 
+  
+  /* Accent Colors */
+  --aqua-color: #21F4FF;
+  --aqua-dark-color: #0DC09A;
+  --sun-color: #F4D818;
+  --sun-color-dark: #E89F38;
+  --vice-color: #FC1B88;
+  --vice-color-dark: #E63FF6;
 
-  /* --- Sun */
-  --dark-sun-accent: #5FD3C1;
-  --dark-sun-accent2: #0DC09A;
-  /* --- Vice City */
-  --dark-vice-accent: #5FD3C1;
-  --dark-vice-accent2: #0DC09A;
+  /* Default Theme (Dark Aqua) */
+  --color-primary: var(--foam-color);
+  --color-secondary: var(--polo-blue-color);
+  --color-background: var(--woodsmoke-color);
+  --color-border: var(--blue-bayoux-color);
+  --color-accent: var(--aqua-color);
+  --color-accent-dark: var(--aqua-dark-color);
 
-   /* Light Themes */
-  --light-primary: #0E1214;
-  --light-secondary: #4A6371;
-  --light-background: #F7FCFE;
-  --light-border: #D1E5EC;
-
-
-
+  
   --font-lato: "Lato", sans-serif;
   --font-playfair: "Playfair Display", serif;
 
@@ -35,6 +33,31 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
+}
+@layer theme {
+  [data-theme="dark-aqua"] {
+    --color-accent: var(--aqua-color);
+    --color-accent-dark: var(--aqua-dark-color);
+  }
+  [data-theme="dark-sun"] {
+
+    --color-accent: var(--sun-color);
+    --color-accent-dark: var(--sun-color-dark);
+  }
+  [data-theme="dark-vice"] {
+
+    --color-accent: var(--vice-color);
+    --color-accent-dark: var(--vice-color-dark);
+  }
+  [data-theme="light-aqua"] {
+    --color-primary: var(--woodsmoke-color);
+    --color-secondary: var(--blue-bayoux-color);
+    --color-background: var(--foam-color);
+    --color-border: var(--polo-blue-color);
+
+    --color-accent: var(--aqua-color);
+    --color-accent-dark: var(--aqua-dark-color);
+  }
 }
 
 html {
@@ -53,6 +76,8 @@ body {
 
 * {
   box-sizing: border-box;
+  transition: background-color 1s ease, color 1s ease, border-color 1s ease;
+
 }
 
 #root {

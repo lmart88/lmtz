@@ -11,21 +11,20 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <motion.div
       whileHover={{
-        border: '1px solid #21f4ff',
-        background: 'rgba(10, 17, 20, 1)',
+        border: '1px solid var(--color-accent)',
+        background: 'var(--color-background)',
       }}
       transition={{ duration: 0.5, ease: 'easeInOut' }}
-      className="bg-[rgba(10,17,20,0.7)] border border-[rgba(74,99,113,0.5)] rounded-[24px] flex flex-col h-full w-[536px] p-6 group"
+      className="bg-background/30 border border-border rounded-[24px] flex flex-col h-full w-[536px] p-6 group"
     >
       {/* Image block */}
-      <div className="relative w-full h-[300px] overflow-hidden bg-gradient-to-r from-[#35e1bc] to-[#29d0ef] p-6 rounded-t-[16px] flex-shrink-0 opacity-70 group-hover:opacity-100 group-hover:translate-y-[-4px] group-hover:transition-transform duration-200 group-hover:transition-opacity duration-200">
+      <div className="relative w-full h-[300px] overflow-hidden bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-dark)] p-6 rounded-t-[16px] flex-shrink-0 opacity-70 group-hover:opacity-100 group-hover:translate-y-[-4px] group-hover:transition-transform duration-200 group-hover:transition-opacity duration-200">
         {/* The image is intentionally oversized and positioned to create a dynamic, off-center effect */}
         <div className="absolute inset-[24px_0_0_24px] rounded-t-[4px] overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.25)]">
           <motion.img
             src={project.screenshot}
             alt={project.screenshotAlt}
             loading="lazy"
-            // whileHover={{ height: '150%' }}
             transition={{ duration: 0.5, ease: 'easeInOut' }}
             className="absolute top-0 left-0 w-[115%] h-[160%] object-cover object-top-left"
           />

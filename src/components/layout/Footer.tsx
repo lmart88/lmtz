@@ -3,7 +3,7 @@ export function Footer() {
     <footer className="w-full z-10 relative">
       {/* Top row — right-justified */}
       <div className="flex items-center justify-end gap-5 px-[96px] py-6">
-        <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[#8db5ca] whitespace-nowrap">
+        <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[var(--color-secondary)] whitespace-nowrap">
           Open to freelance work
         </span>
 
@@ -11,7 +11,7 @@ export function Footer() {
           href="https://www.linkedin.com/in/luisjmartinez/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-[40px] w-[130px] items-center justify-center rounded-[32px] bg-gradient-to-r from-[#35e1bc] via-[#29d0ef] to-[#29d0ef] px-6 font-['Lato',sans-serif] font-bold text-[16px] leading-6 text-[#000d25] no-underline whitespace-nowrap transition duration-200 ease-[ease] transform hover:-translate-y-0.5 filter hover:brightness-110"
+          className="inline-flex h-[40px] w-[130px] items-center justify-center rounded-[32px] bg-gradient-to-r from-[var(--color-accent)] via-[var(--color-accent-dark)] to-[var(--color-accent-dark)] px-6 font-['Lato',sans-serif] font-bold text-[16px] leading-6 text-[#000d25] no-underline whitespace-nowrap transition duration-200 ease-[ease] transform hover:-translate-y-0.5 filter hover:brightness-110"
         >
           Contact Me :)
         </a>
