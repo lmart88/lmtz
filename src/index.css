@@ -40,12 +40,10 @@
     --color-accent-dark: var(--aqua-dark-color);
   }
   [data-theme="dark-sun"] {
-
     --color-accent: var(--sun-color);
     --color-accent-dark: var(--sun-color-dark);
   }
   [data-theme="dark-vice"] {
-
     --color-accent: var(--vice-color);
     --color-accent-dark: var(--vice-color-dark);
   }

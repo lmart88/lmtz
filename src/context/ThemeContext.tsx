@@ -1,26 +1,44 @@
 import { createContext, useState, useContext, useEffect } from 'react';
 
 const themes = [
-  { id: 'dark-aqua', name: 'Dark Aqua', icon: '☀️', color: '#21F4FF' },
-  { id: 'dark-sun', name: 'Dark Sun', icon: '🌙', color: '#F4D818' },
-  { id: 'dark-vice', name: 'Dark Vice', icon: '🎨', color: '#FC1B88' },
-  { id: 'light-aqua', name: 'Light Aqua', icon: '🎨', color: '#21F4FF' },
-  { id: 'light-sun', name: 'Light Sun', icon: '☀️', color: '#F4D818' },
-  { id: 'light-vice', name: 'Light Vice', icon: '🎨', color: '#FC1B88' },
+  { 
+    id: 'dark-aqua', 
+    name: 'Dark Aqua', 
+    color: '#5FD3C1',
+    gridwave: {
+      background: '#0d1214',
+      accent: '#21F4FF',
+      accent2: '#0DC09A',
+    }
+  },
+  { 
+    id: 'dark-sun', 
+    name: 'Dark Sun', 
+    color: '#F4D818',
+    gridwave: {
+      background: '#0d1214',
+      accent: '#fbbf24',
+      accent2: '#E89F38',
+    }
+  },
+  { 
+    id: 'dark-vice', 
+    name: 'Vice City', 
+    color: '#FC1B88',
+    gridwave: {
+      background: '#0d1214',
+      accent: '#FC1B88',
+      accent2: '#E63FF6',
+    }
+  },
 ];
 
-interface ThemeContextType {
-  currentTheme: string;
-  setCurrentTheme: (theme: string) => void;
-  themes: typeof themes;
-}
+const ThemeContext = createContext();
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
+export const ThemeProvider = ({ children }) => {
   const [currentTheme, setCurrentTheme] = useState(() => {
     const saved = localStorage.getItem('theme');
-    return saved && themes.find(t => t.id === saved) ? saved : 'dark-vice';
+    return saved && themes.find(t => t.id === saved) ? saved : 'dark-aqua';
   });
 
   useEffect(() => {
@@ -28,8 +46,22 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     localStorage.setItem('theme', currentTheme);
   }, [currentTheme]);
 
+  // Get current theme colors for GridWave
+  const getGridWaveColors = () => {
+    const theme = themes.find(t => t.id === currentTheme);
+    return theme?.gridwave || themes[0].gridwave;
+  };
+
+  const value = {
+    currentTheme,
+    setCurrentTheme,
+    themes,
+    getGridWaveColors,
+    gridWaveColors: getGridWaveColors()
+  };
+
   return (
-    <ThemeContext.Provider value={{ currentTheme, setCurrentTheme, themes }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );
@@ -38,8 +70,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
 export const useTheme = () => {
   const context = useContext(ThemeContext);
   if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
+    throw new Error('useTheme must be used within ThemeProvider');
   }
-
   return context;
 };

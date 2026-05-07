@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import ThemePicker from '../ui/ThemePicker';
-import ThemePicker2 from '../ui/ThemePicker2';
+import ThemePicker2 from '../ui/ThemePicker';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
