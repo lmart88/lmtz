@@ -21,14 +21,27 @@ export function Navbar() {
       </span>
 
       {/* Right: Links + CTA */}
-      <div className="flex items-center gap-8">
+      {/* <div className="flex items-center gap-8">
+        <a
+          href="#about"
+          className="font-['Lato'] font-normal text-[18px] leading-6 text-[#e4e9eb] no-underline transition-colors duration-200 hover:text-[#35e1bc]"
+        >
+          About
+        </a>
+        <a
+          href="#Process"
+          rel="noopener noreferrer"
+          className="font-['Lato'] font-normal text-[18px] leading-6 text-[#e4e9eb] no-underline transition-colors duration-200 hover:text-[#35e1bc]"
+        >
+          Process
+        </a>
         <a
           href="#resume"
           className="inline-flex items-center justify-center h-10 px-6 py-3 rounded-[32px] border-2 border-white font-['Lato'] font-bold text-[16px] leading-6 text-white no-underline whitespace-nowrap transition-all duration-200 hover:bg-white/[0.08] hover:-translate-y-0.5"
         >
           Resume
         </a>
-      </div> 
+      </div> */}      
     </nav>
   );
 }
