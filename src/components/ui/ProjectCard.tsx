@@ -15,7 +15,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         background: 'rgba(10, 17, 20, 1)',
       }}
       transition={{ duration: 0.5, ease: 'easeInOut' }}
-      className="bg-[rgba(10,17,20,0.7)] border border-[rgba(74,99,113,0.5)] rounded-[24px] flex flex-col h-full w-[536px] p-6 group"
+      className="bg-[rgba(10,17,20,0.7)] border border-[rgba(74,99,113,0.5)] rounded-[24px] flex flex-col h-full md:w-[536px] xs:w-[352px] p-6 group"
     >
       {/* Image block */}
       <a href={project.url} target="_blank" rel="noopener noreferrer">
@@ -33,12 +33,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </div>
 
-      <div className="p-8 flex flex-col gap-4 flex-1">
+      <div className="py-8 xs:px-0 flex flex-col gap-4 flex-1">
         <div className="flex flex-col gap-2">
           <div className="flex items-center flex-wrap gap-2 font-['Lato'] text-[16px] text-[#8db5ca]">
             <span className="font-bold opacity-80">{project.company}</span>
             <span className="opacity-80">/</span>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap shrink-0 gap-1">
               {project.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
               ))}

@@ -15,7 +15,7 @@ export function FeaturedWorkSection() {
           </h2>
         </ScrollReveal>
 
-        <div className="flex gap-8 items-start w-full overflow-x-auto overflow-y-hidden">
+        <div className="flex gap-8 items-stretch w-full overflow-x-auto overflow-y-hidden">
           {projects.map((project, index) => (
             <ScrollReveal key={project.id} delay={index * 0.15}>
               <ProjectCard project={project} highlighted={index === 0} />

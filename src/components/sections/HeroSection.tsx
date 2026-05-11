@@ -68,12 +68,14 @@ export function HeroSection() {
                 <ChevronIcon strokeColor="#002d45" />
               </a>
 
-              {/* About Me */}
+              {/* LinkedIn */}
               <a
-                href="#about"
+                href="https://www.linkedin.com/in/luisjmartinez/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-[32px] border-2 border-white font-['Lato'] font-bold text-[18px] leading-[24px] text-white no-underline whitespace-nowrap transition-all duration-200 hover:bg-white/10"
               >
-                About Me
+                Let's Connect
               </a>
             </div>
           </div>

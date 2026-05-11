@@ -2,13 +2,13 @@ export function Footer() {
   return (
     <footer className="w-full z-10 relative">
       {/* Top row — right-justified */}
-      <div className="flex items-center justify-end gap-5 px-[96px] py-6">
+      <div className="flex items-center sm:justify-end xs:justify-between gap-5 px-[96px] py-6  md:px-16 xs:px-8">
         <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[#8db5ca] whitespace-nowrap">
           Open to freelance work
         </span>
 
         <a
-          href="https://www.linkedin.com/in/luisjmartinez/"
+          href="mailto:hello@lmtz.me"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex h-[40px] w-[130px] items-center justify-center rounded-[32px] bg-gradient-to-r from-[#35e1bc] via-[#29d0ef] to-[#29d0ef] px-6 font-['Lato',sans-serif] font-bold text-[16px] leading-6 text-[#000d25] no-underline whitespace-nowrap transition duration-200 ease-[ease] transform hover:-translate-y-0.5 filter hover:brightness-110"
@@ -18,7 +18,7 @@ export function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-[96px] py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-[96px] py-4 md:px-16 xs:px-8">
         {/* Left: copyright */}
         <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[#8db5ca] whitespace-nowrap">
           LMTZ © 2026
