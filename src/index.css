@@ -22,7 +22,6 @@
   --color-border: var(--blue-bayoux-color);
   --color-accent: var(--aqua-color);
   --color-accent-dark: var(--aqua-dark-color);
-
   
   --font-lato: "Lato", sans-serif;
   --font-playfair: "Playfair Display", serif;
@@ -34,6 +33,7 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
 }
+
 @layer theme {
   [data-theme="dark-aqua"] {
     --color-accent: var(--aqua-color);

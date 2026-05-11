@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  /* Base Colors */
+  --foam-color: #F7FCFE;
+  --polo-blue-color: #8DB5CA;
+  --woodsmoke-color: #0E1214;
+  --blue-bayoux-color: #4A6371; 
+  
+  /* Accent Colors */
+  --aqua-color: #21F4FF;
+  --aqua-dark-color: #0DC09A;
+  --sun-color: #F4D818;
+  --sun-color-dark: #E89F38;
+  --vice-color: #FC1B88;
+  --vice-color-dark: #E63FF6;
+
+  /* Default Theme (Dark Aqua) */
+  --color-primary: var(--foam-color);
+  --color-secondary: var(--polo-blue-color);
+  --color-background: var(--woodsmoke-color);
+  --color-border: var(--blue-bayoux-color);
+  --color-accent: var(--aqua-color);
+  --color-accent-dark: var(--aqua-dark-color);
+  
+  --font-lato: "Lato", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 414px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+@layer theme {
+  [data-theme="dark-aqua"] {
+    --color-accent: var(--aqua-color);
+    --color-accent-dark: var(--aqua-dark-color);
+  }
+  [data-theme="dark-sun"] {
+    --color-accent: var(--sun-color);
+    --color-accent-dark: var(--sun-color-dark);
+  }
+  [data-theme="dark-vice"] {
+    --color-accent: var(--vice-color);
+    --color-accent-dark: var(--vice-color-dark);
+  }
+  [data-theme="light-aqua"] {
+    --color-primary: var(--woodsmoke-color);
+    --color-secondary: var(--blue-bayoux-color);
+    --color-background: var(--foam-color);
+    --color-border: var(--polo-blue-color);
+
+    --color-accent: var(--aqua-color);
+    --color-accent-dark: var(--aqua-dark-color);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0d1214;
+  color: #ffffff;
+  font-family: "Lato", sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  transition: background-color 1s ease, color 1s ease, border-color 1s ease;
+
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
