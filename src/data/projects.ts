@@ -14,6 +14,7 @@ export const projects: Project[] = [
     ],
     screenshot: '/assets/screenshot-ziosk.png',
     screenshotAlt: 'AI Insight Engine dashboard showing task management and analytics',
+    url: 'https://1drv.ms/b/c/06f6a288e5d582f2/IQRL18JS_1pHTpmYnjKFNdIvAW3GrBmqCXBUZaR4s5PIQYE',
   },
   {
     id: 'cox-automotive',
@@ -28,6 +29,7 @@ export const projects: Project[] = [
     ],
     screenshot: '/assets/screenshot-cox.png',
     screenshotAlt: 'Enterprise data export interface showing inventory management table',
+    url: 'https://1drv.ms/b/c/06f6a288e5d582f2/IQSA1tJky31aQJxIXYoHiW-pATzr6yqHfrJphVIvh9yYxlU'
   },
   {
     id: 'nec',
@@ -42,5 +44,6 @@ export const projects: Project[] = [
     ],
     screenshot: '/assets/screenshot-nec.png',
     screenshotAlt: 'Passenger verification kiosk showing ID document capture interface',
+    url: 'https://1drv.ms/b/c/06f6a288e5d582f2/IQRZkFKfTynNSZZf5e5I-m3MAXkMzubPL0O1sQf8gQpvxgs'
   },
 ];

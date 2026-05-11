@@ -88,7 +88,7 @@ export default function GridWave() {
 
       void main() {
         vec2 st = gl_FragCoord.xy/u_resolution.xy;
-        // gl_FragColor = vec4(vec3(0.0, st),1.0);
+        gl_FragColor = vec4(vec3(0.0, st),1.0);
 
         // Red theme
         // vec3 color = vec3(0.9, 0.2, 0.3) * (st.x * 0.8 + 0.4);
@@ -109,7 +109,7 @@ export default function GridWave() {
         // gl_FragColor = vec4(color, 1.0);
 
         // gl_FragColor = vec4(vec3(0.0, st),1.0); // Gradient Green
-        gl_FragColor = vec4(vec3(st.x, 0.2, st.y),1.0);  // Purple gradient
+        // gl_FragColor = vec4(vec3(st.x, 0.2, st.y),1.0);  // Purple gradient
         // gl_FragColor = vec4(vec3(st.x + 0.3, st.y + 0.2, 0.1),1.0);  // Orange gradient
         // gl_FragColor = vec4(vec3(0.1, st.x + 0.2, st.y + 0.5),1.0);  // Blue gradient
       }
