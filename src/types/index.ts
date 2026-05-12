@@ -12,4 +12,5 @@ export interface Project {
   metrics: Metric[];
   screenshot: string;
   screenshotAlt: string;
+  url: string;
 }

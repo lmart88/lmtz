@@ -13,12 +13,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
       whileHover={{
         border: '1px solid var(--color-accent)',
         background: 'var(--color-background)',
+        // translateY: -1,
       }}
       transition={{ duration: 0.5, ease: 'easeInOut' }}
-      className="bg-background/30 border border-border rounded-[24px] flex flex-col h-full w-[536px] p-6 group"
+      className="bg-background/30 border border-[var(--color-border)] rounded-[24px] flex flex-col h-full md:w-[536px] xs:w-[352px] p-6 group duration-300 hover:-translate-y-1"
     >
       {/* Image block */}
-      <div className="relative w-full h-[300px] overflow-hidden bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-dark)] p-6 rounded-t-[16px] flex-shrink-0 opacity-70 group-hover:opacity-100 group-hover:translate-y-[-4px] group-hover:transition-transform duration-200 group-hover:transition-opacity duration-200">
+      <div className="relative w-full h-[300px] overflow-hidden gradient-bg p-6 rounded-t-[16px] flex-shrink-0 opacity-70 transition-all duration-300 ease-in-out group-hover:opacity-100">
         {/* The image is intentionally oversized and positioned to create a dynamic, off-center effect */}
         <div className="absolute inset-[24px_0_0_24px] rounded-t-[4px] overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.25)]">
           <motion.img
@@ -31,12 +32,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </div>
 
-      <div className="p-8 flex flex-col gap-4 flex-1">
+      <div className="py-8 xs:px-0 flex flex-col gap-4 flex-1">
         <div className="flex flex-col gap-2">
           <div className="flex items-center flex-wrap gap-2 font-['Lato'] text-[16px] text-[#8db5ca]">
             <span className="font-bold opacity-80">{project.company}</span>
             <span className="opacity-80">/</span>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1 shrink-0">
               {project.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
               ))}
@@ -52,7 +53,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </p>
         </div>
 
-        <div className="flex sm:flex-col md:flex-row gap-6 justify-between items-start pt-2 flex-wrap">
+        <div className="flex xs:flex-col md:flex-row gap-6 justify-between items-start pt-2 flex-wrap">
           {project.metrics.map((metric) => (
             <MetricBadge key={metric.label} value={metric.value} label={metric.label} />
           ))}
