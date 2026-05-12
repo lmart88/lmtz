@@ -44,11 +44,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </div>
           </div>
 
-          <h3 className="font-['Playfair_Display'] font-bold text-[32px] leading-10 text-white m-0">
+          <h3 className="font-['Playfair_Display'] font-bold text-[32px] leading-10 text-[var(--color-primary)] m-0">
             {project.projectTitle}
           </h3>
 
-          <p className="font-['Lato'] font-normal text-[18px] leading-6 text-[#8db5ca] m-0">
+          <p className="font-['Lato'] font-normal text-[18px] leading-6 text-[var(--color-primary)] m-0">
             {project.description}
           </p>
         </div>

@@ -6,12 +6,12 @@ export default function GridWave({ themeColors }) {
   const containerRef = useRef(null);
   const materialRef = useRef(null);
   const sceneRef = useRef(null);
-  const rendererRef = useRef(null);
+  // const rendererRef = useRef(null);
   const cameraRef = useRef(null);
   const uniformsRef = useRef(null);
   const animationRef = useRef(null);
   const isInitializedRef = useRef(false);
-  const fadeInCompleteRef = useRef(false);
+  // const fadeInCompleteRef = useRef(false);
   
   // Store target colors for smooth transitions
   const targetColorsRef = useRef({
@@ -47,10 +47,10 @@ export default function GridWave({ themeColors }) {
 
   // Update colors with smooth interpolation
   const updateColors = () => {
-    if (!uniformsRef.current) return;
+  if (!uniformsRef.current) return;
 
     const lerp = (start, end, t) => start + (end - start) * t;
-    const transitionSpeed = 0.02;
+    const transitionSpeed = 0.08;
 
     let needsUpdate = false;
     
@@ -70,19 +70,12 @@ export default function GridWave({ themeColors }) {
     });
 
     if (needsUpdate) {
-      // Update uniforms - these control the shader colors
+      // Only update shader uniforms, NOT scene background
       uniformsRef.current.u_bg_color.value = currentColorsRef.current.background;
       uniformsRef.current.u_accent_color.value = currentColorsRef.current.accent;
       uniformsRef.current.u_primary_color.value = currentColorsRef.current.accent2;
       
-      // REMOVE THIS BLOCK - it creates the light overlay!
-      // if (sceneRef.current) {
-      //   sceneRef.current.background = new Color(
-      //     currentColorsRef.current.background.r,
-      //     currentColorsRef.current.background.g,
-      //     currentColorsRef.current.background.b
-      //   );
-      // }
+      // DO NOT update scene background!
     }
   };
 
@@ -140,7 +133,7 @@ export default function GridWave({ themeColors }) {
     uniformsRef.current = uniforms;
 
     const scene = new Scene();
-    scene.background = new Color(themeColors.background);
+    scene.background = null;
     sceneRef.current = scene;
 
     const camera = new PerspectiveCamera(6, window.innerWidth / window.innerHeight, 1, 100);
@@ -148,11 +141,11 @@ export default function GridWave({ themeColors }) {
     camera.lookAt(0, 0, 0);
     cameraRef.current = camera;
 
-    const renderer = new WebGLRenderer({ antialias: true });
+    const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setClearColor(0x000000, 0); // Fully transparent
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.setSize(window.innerWidth, window.innerHeight);
     container.appendChild(renderer.domElement);
-    rendererRef.current = renderer;
 
     const vertexShader = `
       #define PI 3.14159265359
@@ -227,7 +220,7 @@ export default function GridWave({ themeColors }) {
       uniforms: uniforms,
       vertexShader: vertexShader,
       fragmentShader: fragmentShader,
-      transparent: false, // Change to false to prevent transparency issues
+      transparent: true, // Change to false to prevent transparency issues
     });
     
     materialRef.current = material;

@@ -12,12 +12,10 @@ export function Navbar() {
 
   return (
     <nav
-      className={`relative top-0 left-0 right-0 z-[100] px-24 py-8 flex items-center justify-between transition-all duration-300 lg:px-24 md:px-16 xs:px-8 ${
-        scrolled ? 'bg-[rgba(13,18,20,0.9)] backdrop-blur-[8px]' : 'bg-[#0e1214]'
-      }`}
+      className="relative top-0 left-0 right-0 z-[100] px-24 py-8 flex items-center justify-between transition-all duration-300 lg:px-24 md:px-16 xs:px-8"
     >
       {/* Left: Logo */}
-      <span className="font-['Lato'] font-bold text-[24px] leading-8 text-[#e4e9eb] tracking-[0.05em]">
+      <span className="font-['Lato'] font-bold text-[24px] leading-8 text-[var(--color-primary)] tracking-[0.05em]">
         LMTZ
       </span>
 
@@ -25,14 +23,14 @@ export function Navbar() {
       <div className="flex items-center gap-8">
         <a
           href="#about"
-          className="font-['Lato'] font-normal text-[18px] leading-6 text-[#e4e9eb] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
+          className="font-['Lato'] font-normal text-[18px] leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
         >
           About
         </a>
         <a
           href="#Process"
           rel="noopener noreferrer"
-          className="font-['Lato'] font-normal text-[18px] leading-6 text-[#e4e9eb] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
+          className="font-['Lato'] font-normal text-[18px] leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
         >
           Process
         </a>

@@ -31,6 +31,26 @@ const themes = [
       accent2: '#E63FF6',
     }
   },
+  { 
+    id: 'light-aqua', 
+    name: 'Light Aqua', 
+    color: '#21F4FF',
+    gridwave: {
+      background: '#F7FCFE',
+      accent: '#005458',
+      accent2: '#04735b',
+    }
+  },
+  { 
+    id: 'light-sun', 
+    name: 'Light Sun', 
+    color: '#F4D818',
+    gridwave: {
+      background: '#F7FCFE',
+      accent: '#453c05',
+      accent2: '#442b08',
+    }
+  },
 ];
 
 const ThemeContext = createContext();

@@ -16,7 +16,7 @@ const ThemePicker = ({ onThemeChange }: { onThemeChange?: (themeId: string) => v
       {/* Sun */}
       <div className="flex flex-row items-center self-stretch">
         <button className="aspect-square block cursor-pointer h-6 overflow-clip relative shrink-0">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#e4e9eb]">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[var(--color-primary)]">
             <circle cx="12" cy="12" r="5" fill="currentColor" />
             <path
               d="M12 1v2M12 21v2M1 12h2M21 12h2M3.34 3.34l1.41 1.41M19.07 19.07l1.41 1.41M3.34 20.66l1.41-1.41M19.07 4.93l1.41-1.41"
@@ -49,7 +49,7 @@ const ThemePicker = ({ onThemeChange }: { onThemeChange?: (themeId: string) => v
 
       {/* Moon */}
       <div className="overflow-clip relative shrink-0 w-6 h-6">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#e4e9eb]">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[var(--color-primary)]">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" />
         </svg>
       </div>
