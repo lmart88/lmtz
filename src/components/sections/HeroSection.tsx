@@ -52,7 +52,7 @@ export function HeroSection() {
                   that drive results
                 </h1>
                 <p className="font-['Lato'] font-normal text-[20px] leading-[24px] text-white max-w-[605px] m-0">
-                  Most recently, I saved restaurant operators hours by leveraging the power of AI, scalable analysis.
+                  Currently, I am designing an AI-driven early warning system for seizure prediction and emergency response.
                 </p>
               </div>
             </div>
