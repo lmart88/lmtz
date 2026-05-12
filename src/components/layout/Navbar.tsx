@@ -36,7 +36,7 @@ export function Navbar() {
         </a>
         <a
           href="#resume"
-          className="inline-flex items-center justify-center h-10 px-6 py-3 rounded-[32px] border-2 border-white font-['Lato'] font-bold text-[16px] leading-6 text-white no-underline whitespace-nowrap transition-all duration-200 hover:bg-white/[0.08]"
+          className="inline-flex items-center justify-center h-10 px-6 py-3 rounded-[32px] border-2 border-[var(--color-primary)] font-['Lato'] font-bold text-[16px] leading-6 text-[var(--color-primary)] no-underline whitespace-nowrap transition-all duration-200 hover:bg-[var(--color-primary)] hover:text-[var(--color-background)]"
         >
           Resume
         </a>

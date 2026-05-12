@@ -74,7 +74,7 @@ export function HeroSection() {
               {/* About Me */}
               <a
                 href="#about"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-[32px] border-2 border-primary font-['Lato'] font-bold text-[18px] leading-[24px] text-primary no-underline whitespace-nowrap transition-all duration-200 hover:bg-white/10"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-[32px] border-2 border-primary font-['Lato'] font-bold text-[18px] leading-[24px] text-primary no-underline whitespace-nowrap transition-all duration-200 hover:bg-[var(--color-primary)] hover:text-[var(--color-background)]"
               >
                 About Me
               </a>

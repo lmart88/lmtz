@@ -16,7 +16,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         // translateY: -1,
       }}
       transition={{ duration: 0.5, ease: 'easeInOut' }}
-      className="bg-background/30 border border-[var(--color-border)] rounded-[24px] flex flex-col h-full md:w-[536px] xs:w-[352px] p-6 group duration-300 hover:-translate-y-1"
+      className="bg-background/70 border border-[var(--color-border)] rounded-[24px] flex flex-col h-full md:w-[536px] xs:w-[352px] p-6 group duration-300 hover:-translate-y-1"
     >
       {/* Image block */}
       <div className="relative w-full h-[300px] overflow-hidden gradient-bg p-6 rounded-t-[16px] flex-shrink-0 opacity-70 transition-all duration-300 ease-in-out group-hover:opacity-100">
@@ -34,7 +34,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="py-8 xs:px-0 flex flex-col gap-4 flex-1">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center flex-wrap gap-2 font-['Lato'] text-[16px] text-[#8db5ca]">
+          <div className="flex items-center flex-wrap gap-2 font-['Lato'] text-[16px] text-[var(--color-primary)]">
             <span className="font-bold opacity-80">{project.company}</span>
             <span className="opacity-80">/</span>
             <div className="flex flex-wrap gap-1 shrink-0">

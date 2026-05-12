@@ -16,7 +16,6 @@ const themes = [
     name: 'Dark Sun', 
     color: '#F4D818',
     gridwave: {
-      background: '#0d1214',
       accent: '#fbbf24',
       accent2: '#E89F38',
     }
@@ -26,7 +25,6 @@ const themes = [
     name: 'Vice City', 
     color: '#FC1B88',
     gridwave: {
-      background: '#0d1214',
       accent: '#FC1B88',
       accent2: '#E63FF6',
     }
@@ -36,7 +34,6 @@ const themes = [
     name: 'Light Aqua', 
     color: '#21F4FF',
     gridwave: {
-      background: '#F7FCFE',
       accent: '#005458',
       accent2: '#04735b',
     }
@@ -46,9 +43,8 @@ const themes = [
     name: 'Light Sun', 
     color: '#F4D818',
     gridwave: {
-      background: '#F7FCFE',
-      accent: '#453c05',
-      accent2: '#442b08',
+      accent: '#855714',
+      accent2: '#F9EA8D',
     }
   },
 ];

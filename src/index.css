@@ -68,17 +68,18 @@
   --color-background: var(--foam-color);
   --color-border: var(--polo-blue-color);
 
-  --color-accent: var(--aqua-color);
-  --color-accent-dark: var(--aqua-dark-color);
+  --color-accent: var(--aqua-dark-color);
+  --color-accent-dark: var(--aqua-color);
 }
 [data-theme="light-sun"] {
   --color-primary: var(--woodsmoke-color);
   --color-secondary: var(--blue-bayoux-color);
-  --color-background: var(--foam-color);
+  /* --color-background: var(--foam-color); */
+  --color-background: #fff;
   --color-border: var(--polo-blue-color);
 
-  --color-accent: var(--sun-color);
-  --color-accent-dark: var(--sun-color-dark);
+  --color-accent: var(--sun-color-dark);
+  --color-accent-dark: var(--sun-color);
 }
 
 html {
