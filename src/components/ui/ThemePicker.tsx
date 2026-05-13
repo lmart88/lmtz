@@ -3,7 +3,6 @@ import { useTheme } from '../../context/ThemeContext';
 const ThemePicker = () => {
   const { 
     activeCategory,
-    currentTheme,
     themePairs,
     toggleThemeMode,
     changeThemePair,

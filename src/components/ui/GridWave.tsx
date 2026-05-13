@@ -1,20 +1,69 @@
-// components/GridWave.jsx
+// components/GridWave.tsx
 import { useEffect, useRef } from "react";
-import { Scene, Color, PerspectiveCamera, WebGLRenderer, PlaneGeometry, ShaderMaterial, Points } from "three";
+import { Scene, PerspectiveCamera, WebGLRenderer, PlaneGeometry, ShaderMaterial, Points } from "three";
 
-export default function GridWave({ themeColors }) {
-  const containerRef = useRef(null);
-  const materialRef = useRef(null);
-  const sceneRef = useRef(null);
-  // const rendererRef = useRef(null);
-  const cameraRef = useRef(null);
-  const uniformsRef = useRef(null);
-  const animationRef = useRef(null);
-  const isInitializedRef = useRef(false);
-  // const fadeInCompleteRef = useRef(false);
+// Define theme colors type
+interface ThemeColors {
+  background: string;
+  accent: string;
+  accent2?: string;
+  primary?: string;
+  pointSize?: number;
+  contrast?: number;
+}
+
+// Define RGB color type
+interface RGBColor {
+  r: number;
+  g: number;
+  b: number;
+}
+
+// Define uniform values type
+interface Uniforms {
+  u_time: { value: number };
+  u_resolution: { value: { x: number; y: number } };
+  u_pointsize: { value: number };
+  u_noise_freq_1: { value: number };
+  u_noise_amp_1: { value: number };
+  u_spd_modifier_1: { value: number };
+  u_noise_freq_2: { value: number };
+  u_noise_amp_2: { value: number };
+  u_spd_modifier_2: { value: number };
+  u_opacity: { value: number };
+  u_bg_color: { value: RGBColor };
+  u_accent_color: { value: RGBColor };
+  u_primary_color: { value: RGBColor };
+  u_contrast: { value: number };
+}
+
+// Define target colors type
+interface TargetColors {
+  background: RGBColor;
+  accent: RGBColor;
+  accent2: RGBColor;
+  pointSize: number;
+}
+
+// Define current colors type
+interface CurrentColors {
+  background: RGBColor;
+  accent: RGBColor;
+  accent2: RGBColor;
+  pointSize: number;
+}
+
+export default function GridWave({ themeColors }: { themeColors?: ThemeColors }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const materialRef = useRef<ShaderMaterial | null>(null);
+  const sceneRef = useRef<Scene | null>(null);
+  const cameraRef = useRef<PerspectiveCamera | null>(null);
+  const uniformsRef = useRef<Uniforms | null>(null);
+  const animationRef = useRef<number | null>(null);
+  const isInitializedRef = useRef<boolean>(false);
   
   // Store target colors for smooth transitions
-  const targetColorsRef = useRef({
+  const targetColorsRef = useRef<TargetColors>({
     background: { r: 0.05, g: 0.07, b: 0.08 },
     accent: { r: 0.37, g: 0.83, b: 0.76 },
     accent2: { r: 0.12, g: 0.16, b: 0.22 },
@@ -22,14 +71,14 @@ export default function GridWave({ themeColors }) {
   });
   
   // Store current colors for interpolation
-  const currentColorsRef = useRef({
+  const currentColorsRef = useRef<CurrentColors>({
     background: { r: 0.05, g: 0.07, b: 0.08 },
     accent: { r: 0.37, g: 0.83, b: 0.76 },
     accent2: { r: 0.12, g: 0.16, b: 0.22 },
     pointSize: 2.0
   });
 
-  const hexToRgb = (hex) => {
+  const hexToRgb = (hex: string): RGBColor => {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
     return result ? {
       r: parseInt(result[1], 16) / 255,
@@ -39,11 +88,13 @@ export default function GridWave({ themeColors }) {
   };
 
   // Smooth transition function
-  const animateColorTransition = (newColors) => {
+  const animateColorTransition = (newColors: ThemeColors) => {
+    if (!newColors) return;
+    
     targetColorsRef.current = {
       background: hexToRgb(newColors.background),
       accent: hexToRgb(newColors.accent),
-      accent2: hexToRgb(newColors.accent2 || newColors.primary),
+      accent2: hexToRgb(newColors.accent2 || newColors.primary || "#1E2A32"),
       pointSize: newColors.pointSize !== undefined ? newColors.pointSize : 2.0
     };
   };
@@ -52,13 +103,13 @@ export default function GridWave({ themeColors }) {
   const updateColors = () => {
     if (!uniformsRef.current) return;
 
-    const lerp = (start, end, t) => start + (end - start) * t;
+    const lerp = (start: number, end: number, t: number): number => start + (end - start) * t;
     const transitionSpeed = 0.08;
 
     let needsUpdate = false;
     
     // Update color properties
-    ['background', 'accent', 'accent2'].forEach(colorType => {
+    (['background', 'accent', 'accent2'] as const).forEach(colorType => {
       const current = currentColorsRef.current[colorType];
       const target = targetColorsRef.current[colorType];
       
@@ -107,7 +158,7 @@ export default function GridWave({ themeColors }) {
 
     const bgColor = hexToRgb(themeColors.background);
     const accentColor = hexToRgb(themeColors.accent);
-    const accent2Color = hexToRgb(themeColors.accent2 || themeColors.primary);
+    const accent2Color = hexToRgb(themeColors.accent2 || themeColors.primary || "#1E2A32");
     const initialPointSize = themeColors.pointSize !== undefined ? themeColors.pointSize : 2.0;
     
     // Set initial current colors
@@ -125,7 +176,7 @@ export default function GridWave({ themeColors }) {
       pointSize: initialPointSize
     };
 
-    const uniforms = {
+    const uniforms: Uniforms = {
       u_time: { value: 0.0 },
       u_resolution: {
         value: {
@@ -240,7 +291,7 @@ export default function GridWave({ themeColors }) {
 
     const geometry = new PlaneGeometry(4, 4, 128, 128);
     const material = new ShaderMaterial({
-      uniforms: uniforms,
+      uniforms: uniforms as any, // Type assertion for Three.js compatibility
       vertexShader: vertexShader,
       fragmentShader: fragmentShader,
       transparent: true,
@@ -293,7 +344,7 @@ export default function GridWave({ themeColors }) {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
-      if (animationRef.current) {
+      if (animationRef.current !== null) {
         cancelAnimationFrame(animationRef.current);
       }
       if (container.contains(renderer.domElement)) {

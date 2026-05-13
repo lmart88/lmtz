@@ -1,8 +1,59 @@
-// context/ThemeContext.jsx
+// context/ThemeContext.tsx
 import { createContext, useState, useContext, useEffect } from 'react';
+import type { ReactNode } from 'react';
+
+// Type definitions
+interface GridWaveConfig {
+  accent: string;
+  accent2: string;
+  contrast: number;
+  pointSize: number;
+}
+
+interface Theme {
+  id: string;
+  name: string;
+  color: string;
+  category: 'dark' | 'light';
+  gridwave: GridWaveConfig;
+}
+
+interface ThemePair {
+  id: string;
+  name: string;
+  dark: Theme;
+  light: Theme;
+}
+
+interface GridWaveColors {
+  accent: string;
+  accent2: string;
+  pointSize: number;
+}
+
+interface ThemeContextValue {
+  currentTheme: string;
+  setCurrentTheme: (theme: string) => void;
+  activeCategory: 'dark' | 'light';
+  currentThemePair: string;
+  themePairs: ThemePair[];
+  allThemes: Theme[];
+  toggleThemeMode: () => void;
+  changeThemePair: (pairId: string) => void;
+  getCurrentThemePair: () => ThemePair | undefined;
+  getThemesForDisplay: () => Array<{
+    id: string;
+    name: string;
+    darkColor: string;
+    lightColor: string;
+    currentColor: string;
+  }>;
+  getGridWaveColors: () => GridWaveColors;
+  gridWaveColors: GridWaveColors;
+}
 
 // Theme pairs (dark + light versions of the same theme)
-const themePairs = [
+const themePairs: ThemePair[] = [
   {
     id: 'aqua',
     name: 'Aqua',
@@ -90,23 +141,28 @@ const themePairs = [
 ];
 
 // Flatten themes for easy lookup
-const allThemes = themePairs.flatMap(pair => [pair.dark, pair.light]);
+const allThemes: Theme[] = themePairs.flatMap(pair => [pair.dark, pair.light]);
 
-const ThemeContext = createContext();
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-export const ThemeProvider = ({ children }) => {
-  const [currentTheme, setCurrentTheme] = useState(() => {
+interface ThemeProviderProps {
+  children: ReactNode;
+}
+
+export const ThemeProvider = ({ children }: ThemeProviderProps) => {
+  const [currentTheme, setCurrentTheme] = useState<string>(() => {
     const saved = localStorage.getItem('theme');
-    return saved && allThemes.find(t => t.id === saved) ? saved : 'dark-aqua';
+    const theme = saved && allThemes.find(t => t.id === saved);
+    return theme ? saved : 'dark-aqua';
   });
   
-  const [activeCategory, setActiveCategory] = useState(() => {
+  const [activeCategory, setActiveCategory] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('theme');
     const theme = allThemes.find(t => t.id === saved);
     return theme?.category || 'dark';
   });
 
-  const [currentThemePair, setCurrentThemePair] = useState(() => {
+  const [currentThemePair, setCurrentThemePair] = useState<string>(() => {
     const saved = localStorage.getItem('theme');
     const theme = allThemes.find(t => t.id === saved);
     const pair = themePairs.find(p => p.dark.id === theme?.id || p.light.id === theme?.id);
@@ -126,18 +182,17 @@ export const ThemeProvider = ({ children }) => {
   }, [currentTheme]);
 
   // Get current theme colors for GridWave
-  const getGridWaveColors = () => {
+  const getGridWaveColors = (): GridWaveColors => {
     const theme = allThemes.find(t => t.id === currentTheme);
     return {
-      background: theme?.gridwave.background || allThemes[0].gridwave.background,
-      accent: theme?.gridwave.accent || allThemes[0].gridwave.accent,
-      accent2: theme?.gridwave.accent2 || allThemes[0].gridwave.accent2,
-      pointSize: theme?.gridwave.pointSize || 2.0,
+      accent: theme?.gridwave?.accent || allThemes[0]?.gridwave?.accent || '#21F4FF',
+      accent2: theme?.gridwave?.accent2 || allThemes[0]?.gridwave?.accent2 || '#0DC09A',
+      pointSize: theme?.gridwave?.pointSize || 2.0,
     };
   };
 
   // Switch between dark and light versions of the SAME theme
-  const toggleThemeMode = () => {
+  const toggleThemeMode = (): void => {
     const currentPair = themePairs.find(p => p.dark.id === currentTheme || p.light.id === currentTheme);
     if (currentPair) {
       if (activeCategory === 'dark') {
@@ -153,7 +208,7 @@ export const ThemeProvider = ({ children }) => {
   };
 
   // Change to a different theme pair (e.g., from aqua to sun)
-  const changeThemePair = (pairId) => {
+  const changeThemePair = (pairId: string): void => {
     const pair = themePairs.find(p => p.id === pairId);
     if (pair) {
       setCurrentThemePair(pairId);
@@ -166,7 +221,7 @@ export const ThemeProvider = ({ children }) => {
   };
 
   // Get the current theme pair
-  const getCurrentThemePair = () => {
+  const getCurrentThemePair = (): ThemePair | undefined => {
     return themePairs.find(p => p.dark.id === currentTheme || p.light.id === currentTheme);
   };
 
@@ -181,7 +236,7 @@ export const ThemeProvider = ({ children }) => {
     }));
   };
 
-  const value = {
+  const value: ThemeContextValue = {
     currentTheme,
     setCurrentTheme,
     activeCategory,
@@ -203,7 +258,7 @@ export const ThemeProvider = ({ children }) => {
   );
 };
 
-export const useTheme = () => {
+export const useTheme = (): ThemeContextValue => {
   const context = useContext(ThemeContext);
   if (!context) {
     throw new Error('useTheme must be used within ThemeProvider');
