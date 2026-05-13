@@ -12,7 +12,7 @@
   initial-value: #21f4ff;
 }
 
-:root {
+@theme {
   /* Base Colors */
   --foam-color: #F7FCFE;
   --polo-blue-color: #8DB5CA;
@@ -74,12 +74,21 @@
 [data-theme="light-sun"] {
   --color-primary: var(--woodsmoke-color);
   --color-secondary: var(--blue-bayoux-color);
-  /* --color-background: var(--foam-color); */
-  --color-background: #fff;
+  --color-background: var(--foam-color);
+  /* --color-background: #fff; /* A warmer off-white to complement the sun theme */
   --color-border: var(--polo-blue-color);
 
   --color-accent: var(--sun-color-dark);
   --color-accent-dark: var(--sun-color);
+}
+[data-theme="light-vice"] {
+  --color-primary: var(--woodsmoke-color);
+  --color-secondary: var(--blue-bayoux-color);
+  --color-background: var(--foam-color);
+  --color-border: var(--polo-blue-color);
+
+  --color-accent: var(--vice-color-dark);
+  --color-accent-dark: var(--vice-color);
 }
 
 html {

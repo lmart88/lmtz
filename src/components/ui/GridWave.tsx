@@ -17,14 +17,16 @@ export default function GridWave({ themeColors }) {
   const targetColorsRef = useRef({
     background: { r: 0.05, g: 0.07, b: 0.08 },
     accent: { r: 0.37, g: 0.83, b: 0.76 },
-    accent2: { r: 0.12, g: 0.16, b: 0.22 }
+    accent2: { r: 0.12, g: 0.16, b: 0.22 },
+    pointSize: 2.0
   });
   
   // Store current colors for interpolation
   const currentColorsRef = useRef({
     background: { r: 0.05, g: 0.07, b: 0.08 },
     accent: { r: 0.37, g: 0.83, b: 0.76 },
-    accent2: { r: 0.12, g: 0.16, b: 0.22 }
+    accent2: { r: 0.12, g: 0.16, b: 0.22 },
+    pointSize: 2.0
   });
 
   const hexToRgb = (hex) => {
@@ -41,19 +43,21 @@ export default function GridWave({ themeColors }) {
     targetColorsRef.current = {
       background: hexToRgb(newColors.background),
       accent: hexToRgb(newColors.accent),
-      accent2: hexToRgb(newColors.accent2 || newColors.primary)
+      accent2: hexToRgb(newColors.accent2 || newColors.primary),
+      pointSize: newColors.pointSize !== undefined ? newColors.pointSize : 2.0
     };
   };
 
   // Update colors with smooth interpolation
   const updateColors = () => {
-  if (!uniformsRef.current) return;
+    if (!uniformsRef.current) return;
 
     const lerp = (start, end, t) => start + (end - start) * t;
     const transitionSpeed = 0.08;
 
     let needsUpdate = false;
     
+    // Update color properties
     ['background', 'accent', 'accent2'].forEach(colorType => {
       const current = currentColorsRef.current[colorType];
       const target = targetColorsRef.current[colorType];
@@ -68,12 +72,21 @@ export default function GridWave({ themeColors }) {
         current.b = lerp(current.b, target.b, transitionSpeed);
       }
     });
+    
+    // Update point size with smooth transition
+    const currentSize = currentColorsRef.current.pointSize;
+    const targetSize = targetColorsRef.current.pointSize;
+    if (Math.abs(currentSize - targetSize) > 0.01) {
+      needsUpdate = true;
+      currentColorsRef.current.pointSize = lerp(currentSize, targetSize, transitionSpeed);
+    }
 
     if (needsUpdate) {
-      // Only update shader uniforms, NOT scene background
+      // Update shader uniforms
       uniformsRef.current.u_bg_color.value = currentColorsRef.current.background;
       uniformsRef.current.u_accent_color.value = currentColorsRef.current.accent;
       uniformsRef.current.u_primary_color.value = currentColorsRef.current.accent2;
+      uniformsRef.current.u_pointsize.value = currentColorsRef.current.pointSize;
       
       // DO NOT update scene background!
     }
@@ -95,18 +108,21 @@ export default function GridWave({ themeColors }) {
     const bgColor = hexToRgb(themeColors.background);
     const accentColor = hexToRgb(themeColors.accent);
     const accent2Color = hexToRgb(themeColors.accent2 || themeColors.primary);
+    const initialPointSize = themeColors.pointSize !== undefined ? themeColors.pointSize : 2.0;
     
     // Set initial current colors
     currentColorsRef.current = {
       background: bgColor,
       accent: accentColor,
-      accent2: accent2Color
+      accent2: accent2Color,
+      pointSize: initialPointSize
     };
     
     targetColorsRef.current = {
       background: bgColor,
       accent: accentColor,
-      accent2: accent2Color
+      accent2: accent2Color,
+      pointSize: initialPointSize
     };
 
     const uniforms = {
@@ -117,17 +133,18 @@ export default function GridWave({ themeColors }) {
           y: window.innerHeight * window.devicePixelRatio
         }
       },
-      u_pointsize: { value: 2.0 },
+      u_pointsize: { value: initialPointSize },
       u_noise_freq_1: { value: 3.0 },
       u_noise_amp_1: { value: 0.2 },
       u_spd_modifier_1: { value: 0.5 },
       u_noise_freq_2: { value: 2.0 },
       u_noise_amp_2: { value: 0.3 },
       u_spd_modifier_2: { value: 0.3 },
-      u_opacity: { value: 1.0 }, // Start at 1.0 instead of 0.0
+      u_opacity: { value: 1.0 },
       u_bg_color: { value: bgColor },
       u_accent_color: { value: accentColor },
       u_primary_color: { value: accent2Color },
+      u_contrast: { value: themeColors.contrast || 1.0 },
     };
 
     uniformsRef.current = uniforms;
@@ -178,8 +195,11 @@ export default function GridWave({ themeColors }) {
       }
 
       void main() {
-        gl_PointSize = u_pointsize;
+        // Add size variation based on position and noise
         vec3 pos = position;
+        float sizeVariation = 0.7 + noise(pos.xy * 2.0 + u_time * 0.5) * 0.6;
+        gl_PointSize = u_pointsize * sizeVariation;
+        
         pos.z += noise(pos.xy * u_noise_freq_1 + u_time * u_spd_modifier_1) * u_noise_amp_1;
         pos.z += noise(rotate2d(PI / 4.) * pos.yx * u_noise_freq_2 - u_time * u_spd_modifier_2 * 0.6) * u_noise_amp_2;
         vec4 mvm = modelViewMatrix * vec4(pos, 1.0);
@@ -196,6 +216,7 @@ export default function GridWave({ themeColors }) {
       uniform vec3 u_bg_color;
       uniform vec3 u_accent_color;
       uniform vec3 u_primary_color;
+      uniform float u_contrast;
 
       void main() {
         vec2 st = gl_FragCoord.xy / u_resolution.xy;
@@ -207,11 +228,13 @@ export default function GridWave({ themeColors }) {
         vec3 color = mix(gradientStart, gradientMid, st.x);
         color = mix(color, gradientEnd, st.y);
         
-        // Reduced variation to prevent light overlay
-        color += vec3(st.x * 0.08, st.y * 0.05, (st.x + st.y) * 0.01);
+        // Add contrast boost
+        color = pow(color, vec3(0.95)); // Gamma correction
         
-        // Apply opacity - always 1.0 after initialization
-        gl_FragColor = vec4(color, 1.0);
+        // Apply contrast adjustment
+        color = (color - 0.5) * u_contrast + 0.5;
+        
+        gl_FragColor = vec4(color, u_opacity);
       }
     `;
 
@@ -220,7 +243,7 @@ export default function GridWave({ themeColors }) {
       uniforms: uniforms,
       vertexShader: vertexShader,
       fragmentShader: fragmentShader,
-      transparent: true, // Change to false to prevent transparency issues
+      transparent: true,
     });
     
     materialRef.current = material;

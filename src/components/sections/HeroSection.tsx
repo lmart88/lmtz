@@ -37,18 +37,18 @@ export function HeroSection() {
             <div className="flex flex-col">
               {/* Name and title with divider */}
               <div className="flex xs:flex-col sm:flex-row sm:items-center gap-2 ">
-                <span className="font-['Lato'] font-normal text-[20px] leading-[24px] text-secondary whitespace-nowrap">
+                <span className="font-['Lato'] font-normal text-[20px] leading-[24px] text-[var(--color-secondary)] whitespace-nowrap">
                   Luis (<em className="italic">loo-uhs</em>) Martinez /
                 </span>
-                <span className="font-['Lato'] font-normal text-[20px] leading-[24px] text-secondary whitespace-nowrap">
+                <span className="font-['Lato'] font-normal text-[20px] leading-[24px] text-[var(--color-secondary)] whitespace-nowrap">
                   UX &amp; Product Design
                 </span>
-                <div className="h-px flex-1 rounded-[3px] bg-secondary" />
+                <div className="h-px flex-1 rounded-[3px] bg-[var(--color-secondary)]" />
               </div>
 
               {/* Heading */}
               <div className="flex flex-col gap-1">
-                <h1 className="font-['Playfair_Display'] font-bold italic lg:text-[64px] lg:leading-[88px] md:text-[48px] md:leading-[64px] sm:text-[40px] sm:leading-[48px] xs:text-[48px]  xs:h-28 xs:leading-[48px] sm:h-auto sm:leading-auto mb-[-16px] gradient-text duration-800 ease-in-out bg-clip-text text-transparent">
+                <h1 className="font-['Playfair_Display'] font-bold italic lg:text-[64px] lg:leading-[88px] md:text-[48px] md:leading-[64px] sm:text-[40px] sm:leading-[48px] xs:text-[48px] xs:h-28 xs:leading-[48px] sm:h-auto sm:leading-auto mb-[-16px] gradient-text duration-800 ease-in-out bg-clip-text text-transparent">
                   Designing experiences
                 </h1>
                 <h1 className="font-['Playfair_Display'] font-bold italic lg:text-[64px] md:text-[48px] sm:text-[40px] xs:text-[32px] leading-[56px] mb-2 text-primary">
@@ -73,10 +73,12 @@ export function HeroSection() {
 
               {/* About Me */}
               <a
-                href="#about"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-[32px] border-2 border-primary font-['Lato'] font-bold text-[18px] leading-[24px] text-primary no-underline whitespace-nowrap transition-all duration-200 hover:bg-[var(--color-primary)] hover:text-[var(--color-background)]"
+                href="mailto:hello@lmtz.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-[32px] border-2 border-primary font-['Lato'] font-bold text-[18px] leading-[24px] text-primary no-underline whitespace-nowrap transition-all duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
               >
-                About Me
+                Contact Me
               </a>
             </div>
           </div>

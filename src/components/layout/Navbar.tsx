@@ -1,26 +1,30 @@
 import { useEffect, useState } from 'react';
-import ThemePicker2 from '../ui/ThemePicker';
+import ThemePicker from '../ui/ThemePicker';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
+    const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <nav
-      className="relative top-0 left-0 right-0 z-[100] px-24 py-8 flex items-center justify-between transition-all duration-300 lg:px-24 md:px-16 xs:px-8"
+      className={`sticky top-0 left-0 right-0 z-[100] px-24 py-6 flex items-center justify-between transition-all duration-300 lg:px-24 md:px-16 xs:px-8 ${
+        scrolled ? 'backdrop-blur-[4px]' : 'backdrop-blur-[0px]'
+      }` }
     >
       {/* Left: Logo */}
       <span className="font-['Lato'] font-bold text-[24px] leading-8 text-[var(--color-primary)] tracking-[0.05em]">
         LMTZ
       </span>
 
+      
+
       {/* Right: Links + CTA */}
-      <div className="flex items-center gap-8">
+      {/* <div className="flex items-center gap-8">
         <a
           href="#about"
           className="font-['Lato'] font-normal text-[18px] leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
@@ -32,7 +36,7 @@ export function Navbar() {
           rel="noopener noreferrer"
           className="font-['Lato'] font-normal text-[18px] leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
         >
-          Process
+          Experience
         </a>
         <a
           href="#resume"
@@ -40,9 +44,11 @@ export function Navbar() {
         >
           Resume
         </a>
+      </div> */}
+      
+      <div className="flex items-center gap-6">
+        <ThemePicker />
       </div>
-      {/* Theme Selector 2 */}
-      <ThemePicker2 />
     </nav>
   );
 }

@@ -20,18 +20,18 @@ export function Footer() {
       {/* Bottom bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-[96px] py-4 md:px-16 xs:px-8">
         {/* Left: copyright */}
-        <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[#8db5ca] whitespace-nowrap">
+        <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[var(--color-secondary)] whitespace-nowrap">
           LMTZ © 2026
         </span>
 
         {/* Center: Thank You — dark text (navy-deep), as in Figma */}
-        <span className="font-['Lato',sans-serif] font-bold text-[18px] leading-6 text-[#000d25] whitespace-nowrap">
+        <span className="font-['Lato',sans-serif] font-bold text-[18px] leading-6 text-[var(--color-primary)] whitespace-nowrap">
           Thank You
         </span>
 
         {/* Right: Dallas, TX + Texas icon */}
         <div className="flex items-center gap-1">
-          <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[#8db5ca] whitespace-nowrap">
+          <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[var(--color-secondary)] whitespace-nowrap">
             Dallas, TX
           </span>
           {/* Texas state silhouette SVG */}
