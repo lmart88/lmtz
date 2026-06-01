@@ -1,31 +1,40 @@
 @import "tailwindcss";
 
+@property --color-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0d1214;
+}
+
+@property --color-accent-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #21f4ff;
+}
+
 @theme {
-  /* Dark Themes */
-  --dark-primary: #F7FCFE;
-  --dark-secondary: #8DB5CA;
-  --dark-background: #0D1214;
-  --dark-border: #4A6371;
-  /* --- Aqua */
-  --accent-aqua: #5FD3C1;
-  --accent-aqua2: #0DC09A;
-  --aqua-gradient: linear-gradient(to right, var(--accent-aqua), var(--accent-aqua2));
+  /* Base Colors */
+  --foam-color: #F7FCFE;
+  --polo-blue-color: #8DB5CA;
+  --woodsmoke-color: #0E1214;
+  --blue-bayoux-color: #4A6371; 
+  
+  /* Accent Colors */
+  --aqua-color: #21F4FF;
+  --aqua-dark-color: #0DC09A;
+  --sun-color: #F4D818;
+  --sun-color-dark: #E89F38;
+  --vice-color: #FC1B88;
+  --vice-color-dark: #E63FF6;
 
-  /* --- Sun */
-  --dark-sun-accent: #5FD3C1;
-  --dark-sun-accent2: #0DC09A;
-  /* --- Vice City */
-  --dark-vice-accent: #5FD3C1;
-  --dark-vice-accent2: #0DC09A;
-
-   /* Light Themes */
-  --light-primary: #0E1214;
-  --light-secondary: #4A6371;
-  --light-background: #F7FCFE;
-  --light-border: #D1E5EC;
-
-
-
+  /* Default Theme (Dark Aqua) */
+  --color-primary: var(--foam-color);
+  --color-secondary: var(--polo-blue-color);
+  --color-background: var(--woodsmoke-color);
+  --color-border: var(--blue-bayoux-color);
+  --color-accent: var(--aqua-color);
+  --color-accent-dark: var(--aqua-dark-color);
+  
   --font-lato: "Lato", sans-serif;
   --font-playfair: "Playfair Display", serif;
 
@@ -35,6 +44,50 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
+
+  --transition-speed: 3s;
+  --transition-timing: cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+
+[data-theme="dark-aqua"] {
+  --color-accent: var(--aqua-color);
+  --color-accent-dark: var(--aqua-dark-color);
+}
+[data-theme="dark-sun"] {
+  --color-accent: var(--sun-color);
+  --color-accent-dark: var(--sun-color-dark);
+}
+[data-theme="dark-vice"] {
+  --color-accent: var(--vice-color);
+  --color-accent-dark: var(--vice-color-dark);
+}
+[data-theme="light-aqua"] {
+  --color-primary: var(--woodsmoke-color);
+  --color-secondary: var(--blue-bayoux-color);
+  --color-background: var(--foam-color);
+  --color-border: var(--polo-blue-color);
+
+  --color-accent: var(--aqua-dark-color);
+  --color-accent-dark: var(--aqua-color);
+}
+[data-theme="light-sun"] {
+  --color-primary: var(--woodsmoke-color);
+  --color-secondary: var(--blue-bayoux-color);
+  --color-background: var(--foam-color);
+  --color-border: var(--polo-blue-color);
+
+  --color-accent: var(--sun-color-dark);
+  --color-accent-dark: var(--sun-color);
+}
+[data-theme="light-vice"] {
+  --color-primary: var(--woodsmoke-color);
+  --color-secondary: var(--blue-bayoux-color);
+  --color-background: var(--foam-color);
+  --color-border: var(--polo-blue-color);
+
+  --color-accent: var(--vice-color-dark);
+  --color-accent-dark: var(--vice-color);
 }
 
 html {
@@ -42,14 +95,17 @@ html {
 }
 
 body {
-  background-color: #0d1214;
-  color: #ffffff;
+  background-color: var(--color-background);
+  color: var(--color-primary);
   font-family: "Lato", sans-serif;
   margin: 0 auto;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: all 1s var(--transition-timing);
+  /* border: 1px solid red; */
   max-width: 1920px;
+
 }
 
 * {
@@ -59,4 +115,28 @@ body {
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+.gradient-text {
+  color: transparent;
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-accent-dark)
+    );
+    transition: 
+    --color-accent var(--transition-speed) var(--transition-timing),
+    --color-accent-dark var(--transition-speed) var(--transition-timing);
+    background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-accent-dark)
+    );
+    transition: 
+      --color-accent var(--transition-speed) var(--transition-timing),
+      --color-accent-dark var(--transition-speed) var(--transition-timing);
 }
