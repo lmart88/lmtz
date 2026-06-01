@@ -11,6 +11,7 @@ export interface Project {
   description: string;
   metrics: Metric[];
   screenshot: string;
+  demoVideo: string;
   screenshotAlt: string;
   url: string;
 }

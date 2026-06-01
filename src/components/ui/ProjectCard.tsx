@@ -22,6 +22,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
               transition={{ duration: 0.5, ease: 'easeInOut' }}
               className="absolute top-0 left-0 w-[115%] h-[160%] object-cover object-top-left"
             />
+            {/* <video 
+              src={project.demoVideo} 
+              width="100%" 
+              height="auto" 
+              controls={false}
+              autoPlay 
+              loop 
+              muted 
+              className="absolute top-0 left-0 w-[115%] h-[160%] object-cover object-top-left"
+              // poster="/images/thumbnail.jpg"
+            >
+              Your browser does not support the video tag.
+            </video> */}
           </div>
         </div>
 

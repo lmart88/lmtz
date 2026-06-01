@@ -14,6 +14,7 @@ export const projects: Project[] = [
     ],
     screenshot: '/assets/screenshot-ziosk.png',
     screenshotAlt: 'AI Insight Engine dashboard showing task management and analytics',
+    demoVideo: 'https://lmtz.me/files/demo-ziosk-gem.mp4',
     url: '/files/casestudy-gem.pdf',
   },
   {
@@ -29,6 +30,7 @@ export const projects: Project[] = [
     ],
     screenshot: '/assets/screenshot-cox.png',
     screenshotAlt: 'Enterprise data export interface showing inventory management table',
+    demoVideo: 'https://lmtz.me/files/demo-cox-dataexport.mp4',
     url: '/files/casestudy-dataexports.pdf'
   },
   {
@@ -44,6 +46,7 @@ export const projects: Project[] = [
     ],
     screenshot: '/assets/screenshot-nec.png',
     screenshotAlt: 'Passenger verification kiosk showing ID document capture interface',
+    demoVideo: 'https://lmtz.me/files/demo-nec-passengerkiosk.mp4',
     url: '/files/casestudy-passengerkiosk.pdf'
   },
 ];

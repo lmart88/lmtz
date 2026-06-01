@@ -305,16 +305,6 @@ export default function GridWave({ themeColors }: { themeColors?: ThemeColors })
     mesh.position.set(0, -2, 0);
     scene.add(mesh);
 
-    const handleScroll = () => {
-      const scrollProgress = window.scrollY / (document.body.scrollHeight - window.innerHeight);
-      camera.position.x = 3 - scrollProgress * 2;
-      camera.position.y = 10 - scrollProgress * 3;
-      camera.position.z = 0.8 + scrollProgress * 1.2;
-      camera.lookAt(0, 0, 0);
-    };
-    
-    window.addEventListener("scroll", handleScroll);
-
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
@@ -342,7 +332,6 @@ export default function GridWave({ themeColors }: { themeColors?: ThemeColors })
     isInitializedRef.current = true;
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
       if (animationRef.current !== null) {
         cancelAnimationFrame(animationRef.current);
