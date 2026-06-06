@@ -3,7 +3,7 @@ export function Footer() {
     <footer className="w-full z-10 relative">
       {/* Top row — right-justified */}
       <div className="flex items-center sm:justify-end xs:justify-between justify-end gap-5 px-[96px] py-6 md:px-16 xs:px-8">
-        <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[var(--color-secondary)] whitespace-nowrap">
+        <span className="font-['Lato',sans-serif] font-normal text-base leading-6 text-[var(--color-secondary)] whitespace-nowrap">
           Open to freelance work
         </span>
 
@@ -11,7 +11,7 @@ export function Footer() {
           href="mail:hello@lmtz.me"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-[40px] w-[130px] items-center justify-center rounded-[32px] gradient-bg px-6 font-['Lato',sans-serif] font-bold text-[16px] leading-6 text-[#000d25] no-underline whitespace-nowrap transition duration-200 ease-[ease] transform filter hover:brightness-110"
+          className="inline-flex h-[40px] w-[130px] items-center justify-center rounded-[32px] gradient-bg px-6 font-['Lato',sans-serif] font-bold text-base leading-6 text-[#000d25] no-underline whitespace-nowrap transition duration-200 ease-[ease] transform filter hover:brightness-110"
         >
           Contact Me :)
         </a>
@@ -20,18 +20,18 @@ export function Footer() {
       {/* Bottom bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-[96px] py-4 md:px-16 xs:px-8">
         {/* Left: copyright */}
-        <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[var(--color-secondary)] whitespace-nowrap">
+        <span className="font-['Lato',sans-serif] font-normal text-base leading-6 text-[var(--color-secondary)] whitespace-nowrap">
           LMTZ © 2026
         </span>
 
         {/* Center: Thank You — dark text (navy-deep), as in Figma */}
-        <span className="font-['Lato',sans-serif] font-bold text-[18px] leading-6 text-[var(--color-primary)] whitespace-nowrap">
+        <span className="font-['Lato',sans-serif] font-bold text-lg leading-6 text-[var(--color-primary)] whitespace-nowrap">
           Thank You
         </span>
 
         {/* Right: Dallas, TX + Texas icon */}
         <div className="flex items-center gap-1">
-          <span className="font-['Lato',sans-serif] font-normal text-[16px] leading-6 text-[var(--color-secondary)] whitespace-nowrap">
+          <span className="font-['Lato',sans-serif] font-normal text-base leading-6 text-[var(--color-secondary)] whitespace-nowrap">
             Dallas, TX
           </span>
           {/* Texas state silhouette SVG */}

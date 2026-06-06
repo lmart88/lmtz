@@ -17,7 +17,9 @@
   --foam-color: #F7FCFE;
   --polo-blue-color: #8DB5CA;
   --woodsmoke-color: #0E1214;
-  --blue-bayoux-color: #4A6371; 
+  --blue-bayoux-color: #3D464C; 
+  --darksmoke-color: #171E21;
+  --lightsmoke-color: #FFFFFF;
   
   /* Accent Colors */
   --aqua-color: #21F4FF;
@@ -31,13 +33,27 @@
   --color-primary: var(--foam-color);
   --color-secondary: var(--polo-blue-color);
   --color-background: var(--woodsmoke-color);
+  --color-container: var(--darksmoke-color);
   --color-border: var(--blue-bayoux-color);
   --color-accent: var(--aqua-color);
   --color-accent-dark: var(--aqua-dark-color);
   
+  /* Fonts */
   --font-lato: "Lato", sans-serif;
   --font-playfair: "Playfair Display", serif;
 
+/* Font Sizes */
+  --text-md: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 2rem; /* 32px */
+  --text-4xl: 2.5rem; /* 40px */
+  --text-5xl: 3rem; /* 48px */
+  --text-6xl: 3.875rem; /* 64px */
+
+  
+  /* Breakpoints */
   --breakpoint-xs: 375px;
   --breakpoint-sm: 414px;
   --breakpoint-md: 768px;
@@ -67,6 +83,7 @@
   --color-secondary: var(--blue-bayoux-color);
   --color-background: var(--foam-color);
   --color-border: var(--polo-blue-color);
+  --color-container: var(--lightsmoke-color);
 
   --color-accent: var(--aqua-dark-color);
   --color-accent-dark: var(--aqua-color);
@@ -76,6 +93,7 @@
   --color-secondary: var(--blue-bayoux-color);
   --color-background: var(--foam-color);
   --color-border: var(--polo-blue-color);
+  --color-container: var(--lightsmoke-color);
 
   --color-accent: var(--sun-color-dark);
   --color-accent-dark: var(--sun-color);
@@ -85,6 +103,7 @@
   --color-secondary: var(--blue-bayoux-color);
   --color-background: var(--foam-color);
   --color-border: var(--polo-blue-color);
+  --color-container: var(--lightsmoke-color);
 
   --color-accent: var(--vice-color-dark);
   --color-accent-dark: var(--vice-color);
@@ -92,6 +111,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
@@ -103,7 +123,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: all 1s var(--transition-timing);
-  /* border: 1px solid red; */
   max-width: 1920px;
 
 }

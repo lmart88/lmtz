@@ -37,10 +37,10 @@ export function HeroSection() {
             <div className="flex flex-col">
               {/* Name and title with divider */}
               <div className="flex xs:flex-col sm:flex-row sm:items-center gap-2 ">
-                <span className="font-['Lato'] font-normal text-[20px] leading-[24px] text-[var(--color-secondary)] whitespace-nowrap">
+                <span className="font-['Lato'] font-normal text-xl leading-[24px] text-[var(--color-secondary)] whitespace-nowrap">
                   Luis (<em className="italic">loo-uhs</em>) Martinez /
                 </span>
-                <span className="font-['Lato'] font-normal text-[20px] leading-[24px] text-[var(--color-secondary)] whitespace-nowrap">
+                <span className="font-['Lato'] font-normal text-xl leading-[24px] text-[var(--color-secondary)] whitespace-nowrap">
                   UX &amp; Product Design
                 </span>
                 <div className="h-px flex-1 rounded-[3px] bg-[var(--color-secondary)]" />
@@ -48,13 +48,13 @@ export function HeroSection() {
 
               {/* Heading */}
               <div className="flex flex-col gap-1">
-                <h1 className="font-['Playfair_Display'] font-bold italic lg:text-[64px] lg:leading-[88px] md:text-[48px] md:leading-[64px] sm:text-[40px] sm:leading-[48px] xs:text-[48px] xs:h-28 xs:leading-[48px] sm:h-auto sm:leading-auto mb-[-16px] gradient-text duration-800 ease-in-out bg-clip-text text-transparent">
+                <h1 className="font-['Playfair_Display'] font-bold italic lg:text-6xl lg:leading-[88px] md:text-5xl md:leading-[64px] sm:text-4xl sm:leading-[48px] xs:text-5xl xs:h-28 xs:leading-[48px] sm:h-auto sm:leading-auto mb-[-16px] gradient-text duration-800 ease-in-out bg-clip-text text-transparent">
                   Designing experiences
                 </h1>
-                <h1 className="font-['Playfair_Display'] font-bold italic lg:text-[64px] md:text-[48px] sm:text-[40px] xs:text-[32px] leading-[56px] mb-2 text-primary">
+                <h1 className="font-['Playfair_Display'] font-bold italic lg:text-6xl md:text-5xl sm:text-4xl xs:text-3xl leading-[56px] mb-2 text-primary">
                   that drive results
                 </h1>
-                <p className="font-['Lato'] font-normal text-[20px] leading-[24px] text-primary max-w-[605px] m-0">
+                <p className="font-['Lato'] font-normal text-xl leading-[24px] text-primary max-w-[605px] m-0">
                   Currently, I am designing an AI-driven early warning system for seizure prediction and emergency response.
                 </p>
               </div>
@@ -64,11 +64,11 @@ export function HeroSection() {
             <div className="flex sm:flex-row xs:flex-col gap-4 items-start">
               {/* See My Work */}
               <a
-                href="#featured-work"
-                className="gradient-bg inline-flex items-center justify-center gap-2 h-12 px-6 py-3 rounded-[32px] font-['Lato'] font-bold text-[18px] leading-[24px] text-[#002d45] no-underline whitespace-nowrap transition-all duration-600 hover:brightness-110"
+                href="#FeaturedWork"
+                className="gradient-bg inline-flex items-center justify-center gap-2 h-12 px-6 py-3 rounded-[32px] font-['Lato'] font-bold text-lg leading-[24px] text-[var(--color-background)] no-underline whitespace-nowrap transition-all duration-600 hover:brightness-110"
               >
                 Featured Work
-                <ChevronIcon strokeColor="#002d45" />
+                <ChevronIcon strokeColor="var(--color-background)" />
               </a>
 
               {/* LinkedIn */}
@@ -76,7 +76,7 @@ export function HeroSection() {
                 href="mailto:hello@lmtz.me"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-[32px] border-2 border-primary font-['Lato'] font-bold text-[18px] leading-[24px] text-primary no-underline whitespace-nowrap transition-all duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-[32px] border-2 border-primary font-['Lato'] font-bold text-lg leading-[24px] text-primary no-underline whitespace-nowrap transition-all duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
               >
                 Contact Me
               </a>
