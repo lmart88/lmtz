@@ -115,11 +115,11 @@ export function ExperienceSection() {
                 <div className="h-px flex-1 rounded-[3px] bg-[var(--color-border)]/50"></div>
               </div>
               <div className="flex flex-wrap gap-8 items-center py-4 overflow-x-auto">
-                <JCPenneyLogo className="h-7 object-contain" />
-                <NecLogo className="h-7 object-contain" />
-                <CoxAutomotiveLogo className="h-7 object-contain" />
-                <SantanderLogo className="h-7 object-contain" />
-                <KioskLogo className="h-7 object-contain" />
+                <JCPenneyLogo className="h-7 object-contain text-secondary" />
+                <NecLogo className="h-7 object-contain text-secondary" />
+                <CoxAutomotiveLogo className="h-7 object-contain text-secondary" />
+                <SantanderLogo className="h-7 object-contain text-secondary" />
+                <KioskLogo className="h-7 object-contain text-secondary" />
               </div>
             </div>
           </div>
