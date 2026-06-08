@@ -22,33 +22,33 @@ export function Navbar() {
       </span>
 
       <div className="flex items-center gap-6">
-        <div className="flex items gap-8">
-        <a
-          href="#FeaturedWork"
-          className="font-['Lato'] font-normal text-lg leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
-        >
-          Work
-        </a>
-        <a
-          href="#Experience"
-          className="font-['Lato'] font-normal text-lg leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
-        >
-          Experience
-        </a>
-        <a
-          href="#Freelance"
-          rel="noopener noreferrer"
-          className="font-['Lato'] font-normal text-lg leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
-        >
-          Freelance
-        </a>
-        <a
-          href="#Freelance"
-          className="inline-flex items-center justify-center h-10 px-6 py-3 rounded-[32px] border-2 border-[var(--color-primary)] font-['Lato'] font-bold text-base leading-6 text-[var(--color-primary)] no-underline whitespace-nowrap transition-all duration-200 hover:bg-[var(--color-primary)] hover:text-[var(--color-background)]"
-        >
-          Hire Me
-        </a>
-      </div>
+        <div className="flex items-center gap-8">
+          <a
+            href="#FeaturedWork"
+            className="font-['Lato'] font-normal text-lg leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
+          >
+            Work
+          </a>
+          <a
+            href="#Experience"
+            className="font-['Lato'] font-normal text-lg leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
+          >
+            Experience
+          </a>
+          <a
+            href="#Freelance"
+            rel="noopener noreferrer"
+            className="font-['Lato'] font-normal text-lg leading-6 text-[var(--color-primary)] no-underline transition-colors duration-200 hover:text-[var(--color-accent)]"
+          >
+            Freelance
+          </a>
+          <a
+            href="#Contact"
+            className="inline-flex items-center justify-center h-10 px-6 py-3 rounded-[32px] border-2 border-[var(--color-primary)] font-['Lato'] font-bold text-base leading-6 text-[var(--color-primary)] no-underline whitespace-nowrap transition-all duration-200 hover:bg-[var(--color-primary)] hover:text-[var(--color-background)]"
+          >
+            Contact Me
+          </a>
+        </div>
         <ThemePicker />
       </div>
     </nav>

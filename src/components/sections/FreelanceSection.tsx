@@ -64,7 +64,7 @@ export function FreelanceSection() {
             </div>
             <a
               href="mailto:hello@lmtz.me"
-              className="gradient-bg inline-flex items-center justify-center px-6 py-3 rounded-[32px] font-['Lato'] font-bold text-base leading-6 text-[#000d25] no-underline whitespace-nowrap transition-all duration-200 hover:brightness-110 flex-shrink-0"
+              className="gradient-bg self-end inline-flex items-center justify-center px-6 py-3 rounded-[32px] font-['Lato'] font-bold text-base leading-6 text-[#000d25] no-underline whitespace-nowrap transition-all duration-200 hover:brightness-110 flex-shrink-0"
             >
               Book a Call
             </a>
@@ -73,7 +73,7 @@ export function FreelanceSection() {
 
         {/* Services Cards */}
         <ScrollReveal delay={0.1}>
-          <div className="flex gap-6 items-stretch w-full overflow-x-auto py-1">
+          <div className="flex flex-col lg:flex-row gap-6 items-stretch w-full overflow-x-auto py-1">
             {services.map((service, index) => (
               <div
                 key={index}
@@ -201,7 +201,7 @@ export function FreelanceSection() {
                 <div className="h-px flex-1 bg-[var(--color-border)]/50 rounded-[3px]" />
               </div>
 
-              <div className="flex items-center justify-center">
+              <div className="flex flex-wrap items-center justify-center gap-6">
                 <div className="text-secondary">
                   <MasonsLogo className="h-full w-auto" width="250" height="80" />
                 </div>

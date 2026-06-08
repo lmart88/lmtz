@@ -74,14 +74,14 @@ export function ExperienceSection() {
                   </div>
                 </div>
 
-                {/* Just Enough Research */}
+                {/* Design → Code */}
                 <div className="flex flex-col gap-4">
                   <div className="w-16 h-16">
                     <TestTubeIcon className="w-full h-full text-[var(--color-accent)] transition-colors duration-300 ease-in-out" />
                   </div>
                   <div>
                     <p className="font-['Lato'] text-xl leading-6 text-[var(--color-primary)] m-0">
-                      Just Enough Research
+                      Design → Code
                     </p>
                     <p className="font-['Lato'] text-lg leading-6 text-[var(--color-secondary)] m-0">
                       I run lightweight, targeted studies that answer the critical questions to get us clarity and avoid costly assumptions.
@@ -114,7 +114,7 @@ export function ExperienceSection() {
                 </p>
                 <div className="h-px flex-1 rounded-[3px] bg-[var(--color-border)]/50"></div>
               </div>
-              <div className="flex flex-wrap gap-8 items-center py-4 overflow-x-auto">
+              <div className="flex flex-wrap gap-8 items-center justify-center py-4 overflow-x-auto">
                 <JCPenneyLogo className="h-7 object-contain text-secondary" />
                 <NecLogo className="h-7 object-contain text-secondary" />
                 <CoxAutomotiveLogo className="h-7 object-contain text-secondary" />

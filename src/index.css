@@ -20,6 +20,7 @@
   --blue-bayoux-color: #3D464C; 
   --darksmoke-color: #171E21;
   --lightsmoke-color: #FFFFFF;
+  --light-blue-color: #D1E3EC;
   
   /* Accent Colors */
   --aqua-color: #21F4FF;
@@ -82,7 +83,7 @@
   --color-primary: var(--woodsmoke-color);
   --color-secondary: var(--blue-bayoux-color);
   --color-background: var(--foam-color);
-  --color-border: var(--polo-blue-color);
+  --color-border: var(--light-blue-color);
   --color-container: var(--lightsmoke-color);
 
   --color-accent: var(--aqua-dark-color);
@@ -92,7 +93,7 @@
   --color-primary: var(--woodsmoke-color);
   --color-secondary: var(--blue-bayoux-color);
   --color-background: var(--foam-color);
-  --color-border: var(--polo-blue-color);
+  --color-border: var(--light-blue-color);
   --color-container: var(--lightsmoke-color);
 
   --color-accent: var(--sun-color-dark);
@@ -102,7 +103,7 @@
   --color-primary: var(--woodsmoke-color);
   --color-secondary: var(--blue-bayoux-color);
   --color-background: var(--foam-color);
-  --color-border: var(--polo-blue-color);
+  --color-border: var(--light-blue-color);
   --color-container: var(--lightsmoke-color);
 
   --color-accent: var(--vice-color-dark);
