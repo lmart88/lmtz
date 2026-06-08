@@ -1,8 +1,9 @@
 interface TestTubeIconProps {
   className?: string;
+  strokeWidth?: number ;
 }
 
-export function TestTubeIcon({ className = '' }: TestTubeIconProps) {
+export function TestTubeIcon({ className = '', strokeWidth = 1 }: TestTubeIconProps) {
   return (
     <svg
       width="64"
@@ -19,27 +20,27 @@ export function TestTubeIcon({ className = '' }: TestTubeIconProps) {
       <path
         d="M21.334 5.33398H42.6673"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M14.666 29.7291C14.666 29.7291 22.666 27.26 29.3327 34.6667M49.3327 30.9636C49.3327 30.9636 47.7017 33.5747 45.3327 34.6673"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth={strokeWidth}
         strokeLinecap="round"
       />
       <path
         d="M26.666 48.0059L26.6892 47.9997"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M37.334 37.3379L37.3571 37.3317"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
       />

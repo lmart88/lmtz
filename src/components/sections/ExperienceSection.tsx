@@ -62,7 +62,7 @@ export function ExperienceSection() {
                 {/* Design Strategist */}
                 <div className="flex flex-col gap-4">
                   <div className="w-16 h-16">
-                    <ChessIcon className="w-full h-full text-[var(--color-accent)] transition-colors duration-300 ease-in-out" />
+                    <ChessIcon strokeWidth={1} className="w-full h-full text-[var(--color-accent)] transition-colors duration-300 ease-in-out" />
                   </div>
                   <div>
                     <p className="font-['Lato'] text-xl leading-6 text-[var(--color-primary)] m-0">
@@ -77,7 +77,7 @@ export function ExperienceSection() {
                 {/* Design → Code */}
                 <div className="flex flex-col gap-4">
                   <div className="w-16 h-16">
-                    <TestTubeIcon className="w-full h-full text-[var(--color-accent)] transition-colors duration-300 ease-in-out" />
+                    <TestTubeIcon strokeWidth={1} className="w-full h-full text-[var(--color-accent)] transition-colors duration-300 ease-in-out" />
                   </div>
                   <div>
                     <p className="font-['Lato'] text-xl leading-6 text-[var(--color-primary)] m-0">
@@ -92,7 +92,7 @@ export function ExperienceSection() {
                 {/* Facilitate Collaboration */}
                 <div className="flex flex-col gap-4">
                   <div className="w-16 h-16">
-                    <HierarchyIcon className="w-full h-full text-[var(--color-accent)] transition-colors duration-300 ease-in-out" />
+                    <HierarchyIcon strokeWidth={1} className="w-full h-full text-[var(--color-accent)] transition-colors duration-300 ease-in-out" />
                   </div>
                   <div>
                     <p className="font-['Lato'] text-xl leading-6 text-[var(--color-primary)] m-0">
