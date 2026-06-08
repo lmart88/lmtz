@@ -1,7 +1,5 @@
-import { useTheme } from '../../context/ThemeContext';
 import { motion } from 'framer-motion';
 import { ChevronIcon } from '../ui/ChevronIcon';
-import GridWave from '../ui/GridWave';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 30 },
@@ -10,11 +8,9 @@ const fadeUp = (delay = 0) => ({
 });
 
 export function HeroSection() {
-  const gridWaveColors = (useTheme() as any).gridWaveColors;
-
   return (
-    <section className="relative flex flex-col justify-center py-[100px] sm:py-[64px] xs:py-[48px] lg:px-24 md:px-16 xs:px-8">
-      <GridWave themeColors={gridWaveColors} />
+    <section id="Top" className="relative flex flex-col justify-center py-[100px] sm:py-[64px] xs:py-[48px] lg:px-24 md:px-16 xs:px-8">
+      
 
       {/* Content */}
       <div className="relative z-10 max-w-[900px] flex flex-col gap-2">
@@ -65,20 +61,19 @@ export function HeroSection() {
               {/* See My Work */}
               <a
                 href="#FeaturedWork"
-                className="gradient-bg inline-flex items-center justify-center gap-2 h-12 px-6 py-3 rounded-[32px] font-['Lato'] font-bold text-lg leading-[24px] text-[var(--color-background)] no-underline whitespace-nowrap transition-all duration-600 hover:brightness-110"
+                className="gradient-bg inline-flex items-center justify-center gap-2 h-12 px-6 py-3 rounded-[32px] font-['Lato'] font-bold text-lg leading-[24px] text-[#000d25] no-underline whitespace-nowrap transition-all duration-600 hover:brightness-110"
               >
                 Featured Work
-                <ChevronIcon strokeColor="var(--color-background)" />
+                <ChevronIcon strokeColor="#000d25" />
               </a>
 
-              {/* LinkedIn */}
+              {/* Experience */}
               <a
-                href="mailto:hello@lmtz.me"
-                target="_blank"
+                href="#Experience"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-[32px] border-2 border-primary font-['Lato'] font-bold text-lg leading-[24px] text-primary no-underline whitespace-nowrap transition-all duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
               >
-                Contact Me
+                Experience
               </a>
             </div>
           </div>
