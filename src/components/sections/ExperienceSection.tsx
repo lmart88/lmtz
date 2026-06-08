@@ -29,7 +29,7 @@ export function ExperienceSection() {
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
-          <div className="bg-[var(--color-container)]/90 border border-[var(--color-border)] rounded-[24px] p-8 flex flex-col gap-6">
+          <div className="bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[24px] p-8 flex flex-col gap-6">
             {/* About Section */}
             <div className="flex gap-6 items-start pb-4 flex-col md:flex-row">
               <div className="w-[116px] h-[116px] rounded-[72px] flex-shrink-0">
@@ -53,7 +53,7 @@ export function ExperienceSection() {
             {/* Super Powers Section */}
             <div className="flex flex-col gap-4">
               <div className="flex gap-2 items-center">
-                <p className="font-['Lato'] font-bold text-2xl leading-8 text-[var(--color-primary)] m-0 whitespace-nowrap">
+                <p className="font-['Lato'] font-bold text-xl leading-8 text-secondary m-0 whitespace-nowrap">
                   Super Powers
                 </p>
                 <div className="h-px flex-1 rounded-[3px] bg-[var(--color-border)]/50"></div>
@@ -109,7 +109,7 @@ export function ExperienceSection() {
             {/* I've Worked With Section */}
             <div className="flex flex-col gap-4 pt-2">
               <div className="flex gap-2 items-center">
-                <p className="font-['Lato'] font-bold text-2xl leading-8 text-[var(--color-primary)] m-0 whitespace-nowrap">
+                <p className="font-['Lato'] font-bold text-xl leading-8 text-secondary m-0 whitespace-nowrap">
                   I've Worked With
                 </p>
                 <div className="h-px flex-1 rounded-[3px] bg-[var(--color-border)]/50"></div>

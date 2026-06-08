@@ -43,7 +43,7 @@ export function HeroSection() {
                 <span className="font-['Lato'] font-normal text-xl leading-[24px] text-[var(--color-secondary)] whitespace-nowrap">
                   UX &amp; Product Design
                 </span>
-                <div className="h-px flex-1 rounded-[3px] bg-[var(--color-secondary)]" />
+                <div className="h-px flex-1 rounded-[3px] bg-[var(--color-border)]" />
               </div>
 
               {/* Heading */}

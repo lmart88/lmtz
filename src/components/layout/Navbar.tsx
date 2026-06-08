@@ -12,7 +12,7 @@ export function Navbar() {
 
   return (
     <nav
-      className={`sticky top-0 left-0 right-0 z-[100] px-24 py-6 flex items-center justify-between transition-all duration-300 lg:px-24 md:px-16 xs:px-8 ${
+      className={`sticky top-0 left-0 right-0 z-[100] px-24 py-6 lg:px-24 md:px-16 xs:px-8 flex items-center justify-between transition-all duration-300 ${
         scrolled ? 'backdrop-blur-[14px]' : 'backdrop-blur-[4px]'
       }` }
     >
@@ -44,7 +44,7 @@ export function Navbar() {
           </a>
           <a
             href="#Contact"
-            className="inline-flex items-center justify-center h-10 px-6 py-3 rounded-[32px] border-2 border-[var(--color-primary)] font-['Lato'] font-bold text-base leading-6 text-[var(--color-primary)] no-underline whitespace-nowrap transition-all duration-200 hover:bg-[var(--color-primary)] hover:text-[var(--color-background)]"
+            className="gradient-bg self-end inline-flex items-center justify-center px-4 py-2 rounded-[32px] font-['Lato'] font-bold text-base leading-6 text-[#000d25] no-underline whitespace-nowrap transition-all duration-200 hover:brightness-110 flex-shrink-0"
           >
             Contact Me
           </a>

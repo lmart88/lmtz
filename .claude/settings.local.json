@@ -6,7 +6,13 @@
       "Bash(npm run *)",
       "Bash(npx tsc *)",
       "WebFetch(domain:lmtz.me)",
-      "Read(//Users/battosai/Dev/lmtz/**)"
+      "Read(//Users/battosai/Dev/lmtz/**)",
+      "Bash(curl -o /tmp/mail_icon.png \"https://www.figma.com/api/mcp/asset/d27de5ca-ef91-4f91-ac82-5c4cd8499165\")",
+      "Bash(curl -o /tmp/linkedin_icon.png \"https://www.figma.com/api/mcp/asset/3a79afc3-e80f-4be4-af3a-999ec7cc3063\")",
+      "Bash(curl -o /tmp/line.png \"https://www.figma.com/api/mcp/asset/c7a668dd-c94f-4dcb-b01b-1793fcc4bf1e\")",
+      "Bash(curl -o /tmp/dot.png \"https://www.figma.com/api/mcp/asset/c76abd0c-eea9-4f91-9100-a329d99505b0\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s http://localhost:5173 -o /dev/null -w \"%{http_code}\\\\n\")"
     ]
   }
 }

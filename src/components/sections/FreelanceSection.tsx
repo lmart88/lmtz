@@ -48,7 +48,7 @@ export function FreelanceSection() {
   return (
     <section
       id="Freelance"
-      className="lg:px-24 md:px-16 xs:px-8 pt-14 pb-16 relative z-10"
+      className="lg:px-24 md:px-16 xs:px-8 pt-14 pb-8 relative z-10"
     >
       <div className="mx-auto flex flex-col gap-8">
         {/* Header */}
@@ -62,12 +62,6 @@ export function FreelanceSection() {
                 I offer simple and transparent services built around your needs.
               </p>
             </div>
-            <a
-              href="mailto:hello@lmtz.me"
-              className="gradient-bg self-end inline-flex items-center justify-center px-6 py-3 rounded-[32px] font-['Lato'] font-bold text-base leading-6 text-[#000d25] no-underline whitespace-nowrap transition-all duration-200 hover:brightness-110 flex-shrink-0"
-            >
-              Book a Call
-            </a>
           </div>
         </ScrollReveal>
 
