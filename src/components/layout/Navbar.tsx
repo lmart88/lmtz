@@ -4,10 +4,15 @@ import ThemePicker from '../ui/ThemePicker';
 import { MenuIcon } from '../icons/MenuIcon';
 import { CloseIcon } from '../icons/CloseIcon';
 
-const NAV_LINKS = [
-  { label: 'Work', href: '#FeaturedWork' },
-  { label: 'Experience', href: '#Experience' },
-  { label: 'Freelance', href: '#Freelance' },
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+const NAV_LINKS: NavLink[] = [
+  // { label: 'Work', href: '#FeaturedWork' },
+  // { label: 'Experience', href: '#Experience' },
+  // { label: 'Freelance', href: '#Freelance' },
 ];
 
 export function Navbar() {
@@ -118,7 +123,7 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="#Footer"
+              href="mailto:hello@lmtz.me"
               onClick={closeMenu}
               className="gradient-bg inline-flex items-center justify-center px-6 py-3 rounded-[32px] font-['Lato'] font-bold text-base leading-6 text-[#0e1214] no-underline whitespace-nowrap transition-all duration-200 hover:brightness-110"
             >

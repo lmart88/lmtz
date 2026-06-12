@@ -22,7 +22,7 @@ export function ExperienceSection() {
                 Experience
               </h2>
               <p className="font-['Lato'] text-xl leading-6 text-[var(--color-secondary)] m-0 w-full">
-                About me and how I work — simple, transparent, and built around your needs.
+                Design leader with a knack for solving complex problems.
               </p>
             </div>
           </div>
@@ -39,13 +39,13 @@ export function ExperienceSection() {
                 />
               </div>
               <div className="flex flex-col gap-2 flex-1">
-                <p className="font-['Playfair_Display'] font-bold text-3xl leading-10 text-[var(--color-primary)] m-0">
+                <p className="font-['Playfair_Display'] font-bold text-2xl leading-10 text-[var(--color-primary)] m-0">
                   <span>Luis (</span>
                   <span className="italic">loo-uhs</span>
                   <span>) Martinez</span>
                 </p>
-                <p className="font-['Lato'] text-[18px] leading-6 text-[var(--color-secondary)] m-0">
-                  Over the past 10 years I've led end-to-end web and mobile design that unlocked millions in operational savings at Cox Automotive, helped clients secure funding for new AI solutions, and increased e-commerce conversion at JCPenney. I've taught UX Designer at UT Dallas, mentored design teams, and use generative AI to prototype faster. I help businesses of all sizes turn complex problems into simple, usable digital products.
+                <p className="font-['Lato'] text-lg leading-6 text-[var(--color-secondary)] m-0">
+                  Over the past 10 years I've led end-to-end web and mobile design that unlocked millions in operational savings at Cox Automotive, helped clients secure funding for new AI solutions, and increased e-commerce conversion at JCPenney. I've taught Design Research at UT Dallas, mentored design teams, and use generative AI to prototype faster. I help businesses of all sizes turn complex problems into simple, usable digital products.
                 </p>
               </div>
             </div>
@@ -69,7 +69,7 @@ export function ExperienceSection() {
                       Design Strategist
                     </p>
                     <p className="font-['Lato'] text-lg leading-6 text-[var(--color-secondary)] m-0">
-                      Once the goal is understood, I create a design strategy intentional phases that tie back to the core core user problem to solve.
+                      Once the goal is understood, I create a design strategy intentional phases that tie back to the core user problem to solve.
                     </p>
                   </div>
                 </div>
@@ -84,7 +84,7 @@ export function ExperienceSection() {
                       Design → Code
                     </p>
                     <p className="font-['Lato'] text-lg leading-6 text-[var(--color-secondary)] m-0">
-                      I run lightweight, targeted studies that answer the critical questions to get us clarity and avoid costly assumptions.
+                      With a background in both design and development, I use generative AI to rapidly prototype design solutions for quick validation.
                     </p>
                   </div>
                 </div>
@@ -114,12 +114,12 @@ export function ExperienceSection() {
                 </p>
                 <div className="h-px flex-1 rounded-[3px] bg-[var(--color-border)]/50"></div>
               </div>
-              <div className="flex flex-wrap gap-8 items-center justify-center py-4 overflow-x-auto">
-                <JCPenneyLogo className="h-7 object-contain text-secondary" />
-                <NecLogo className="h-7 object-contain text-secondary" />
-                <CoxAutomotiveLogo className="h-7 object-contain text-secondary" />
-                <SantanderLogo className="h-7 object-contain text-secondary" />
-                <KioskLogo className="h-7 object-contain text-secondary" />
+              <div className="flex flex-wrap gap-8 items-center py-4 overflow-x-auto">
+                <JCPenneyLogo className="h-7 object-contain text-primar" />
+                <NecLogo className="h-7 object-contain text-primary" />
+                <CoxAutomotiveLogo className="h-7 object-contain text-primary" />
+                <SantanderLogo className="h-7 object-contain text-primary" />
+                <KioskLogo className="h-7 object-contain text-primary" />
               </div>
             </div>
           </div>

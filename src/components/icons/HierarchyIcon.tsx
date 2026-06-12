@@ -1,5 +1,6 @@
 interface HierarchyIconProps {
   className?: string;
+  strokeWidth?: number;
 }
 
 export function HierarchyIcon({ className = '', strokeWidth = 1 }: HierarchyIconProps) {

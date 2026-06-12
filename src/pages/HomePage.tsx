@@ -17,7 +17,7 @@ export function HomePage() {
         <HeroSection />
         <FeaturedWorkSection />
         <ExperienceSection />
-        <FreelanceSection />
+        {/* <FreelanceSection /> */}
       </main>
       <Footer />
     </>

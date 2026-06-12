@@ -12,7 +12,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <a href={project.url} target="_blank" rel="noopener noreferrer">
       <div className="bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[24px] flex flex-col h-full md:w-[536px] xs:w-[352px] p-6 group duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:bg-[var(--color-container)]">
         {/* Image block */}
-        <div className="relative w-full h-[300px] overflow-hidden gradient-bg p-6 rounded-t-[16px] flex-shrink-0 opacity-90 transition-all duration-300 ease-in-out group-hover:opacity-100">
+        <div className="relative w-full h-[300px] overflow-hidden gradient-bg p-6 rounded-t-[16px] flex-shrink-0 opacity-70 transition-all duration-300 ease-in-out group-hover:opacity-100">
           {/* The image is intentionally oversized and positioned to create a dynamic, off-center effect */}
           <div className="absolute inset-[24px_0_0_24px] rounded-t-[4px] overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.25)]">
             <motion.img

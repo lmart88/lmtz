@@ -1,5 +1,6 @@
 interface ChessIconProps {
   className?: string;
+  strokeWidth?: number;
 }
 
 export function ChessIcon({ className = '', strokeWidth = 1 }: ChessIconProps) {
