@@ -28,6 +28,7 @@ interface ThemePair {
 interface GridWaveColors {
   accent: string;
   accent2: string;
+  contrast: number;
   pointSize: number;
 }
 
@@ -187,6 +188,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     return {
       accent: theme?.gridwave?.accent || allThemes[0]?.gridwave?.accent || '#21F4FF',
       accent2: theme?.gridwave?.accent2 || allThemes[0]?.gridwave?.accent2 || '#0DC09A',
+      contrast: theme?.gridwave?.contrast || 1.0,
       pointSize: theme?.gridwave?.pointSize || 2.0,
     };
   };

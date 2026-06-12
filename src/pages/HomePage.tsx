@@ -10,7 +10,7 @@ import GridWave from '../components/ui/GridWave';
 import { useTheme } from '../context/ThemeContext';
 
 export function HomePage() {
-  const gridWaveColors = (useTheme() as any).gridWaveColors;
+  const { gridWaveColors } = useTheme();
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (

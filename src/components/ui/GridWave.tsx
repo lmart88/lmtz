@@ -4,7 +4,7 @@ import { Scene, PerspectiveCamera, WebGLRenderer, PlaneGeometry, ShaderMaterial,
 
 // Define theme colors type
 interface ThemeColors {
-  background: string;
+  background?: string;
   accent: string;
   accent2?: string;
   primary?: string;
@@ -43,6 +43,7 @@ interface TargetColors {
   background: RGBColor;
   accent: RGBColor;
   accent2: RGBColor;
+  contrast: number;
   pointSize: number;
 }
 
@@ -51,6 +52,7 @@ interface CurrentColors {
   background: RGBColor;
   accent: RGBColor;
   accent2: RGBColor;
+  contrast: number;
   pointSize: number;
 }
 
@@ -78,6 +80,7 @@ export default function GridWave({ themeColors, isPlaying }: {
     background: { r: 0.05, g: 0.07, b: 0.08 },
     accent: { r: 0.37, g: 0.83, b: 0.76 },
     accent2: { r: 0.12, g: 0.16, b: 0.22 },
+    contrast: 1.0,
     pointSize: 2.0
   });
   
@@ -86,6 +89,7 @@ export default function GridWave({ themeColors, isPlaying }: {
     background: { r: 0.05, g: 0.07, b: 0.08 },
     accent: { r: 0.37, g: 0.83, b: 0.76 },
     accent2: { r: 0.12, g: 0.16, b: 0.22 },
+    contrast: 1.0,
     pointSize: 2.0
   });
 
@@ -103,9 +107,10 @@ export default function GridWave({ themeColors, isPlaying }: {
     if (!newColors) return;
     
     targetColorsRef.current = {
-      background: hexToRgb(newColors.background),
+      background: hexToRgb(newColors.background || '#050708'),
       accent: hexToRgb(newColors.accent),
       accent2: hexToRgb(newColors.accent2 || newColors.primary || "#1E2A32"),
+      contrast: newColors.contrast !== undefined ? newColors.contrast : 1.0,
       pointSize: newColors.pointSize !== undefined ? newColors.pointSize : 2.0
     };
   };
@@ -184,6 +189,14 @@ export default function GridWave({ themeColors, isPlaying }: {
       }
     });
     
+    // Update contrast with smooth transition
+    const currentContrast = currentColorsRef.current.contrast;
+    const targetContrast = targetColorsRef.current.contrast;
+    if (Math.abs(currentContrast - targetContrast) > 0.001) {
+      needsUpdate = true;
+      currentColorsRef.current.contrast = lerp(currentContrast, targetContrast, transitionSpeed);
+    }
+
     // Update point size with smooth transition
     const currentSize = currentColorsRef.current.pointSize;
     const targetSize = targetColorsRef.current.pointSize;
@@ -197,6 +210,7 @@ export default function GridWave({ themeColors, isPlaying }: {
       uniformsRef.current.u_bg_color.value = currentColorsRef.current.background;
       uniformsRef.current.u_accent_color.value = currentColorsRef.current.accent;
       uniformsRef.current.u_primary_color.value = currentColorsRef.current.accent2;
+      uniformsRef.current.u_contrast.value = currentColorsRef.current.contrast;
       uniformsRef.current.u_pointsize.value = currentColorsRef.current.pointSize;
     }
   };
@@ -211,7 +225,7 @@ export default function GridWave({ themeColors, isPlaying }: {
   // Initialize audio on component mount
   useEffect(() => {
     // Create audio element with default music file from public folder
-    audioRef.current = new Audio("https://lmtz.me/files/Boris_Brejcha_Minimal_Techno.mp3");
+    audioRef.current = new Audio("/Boris_Brejcha_Minimal_Techno.mp3");
     audioRef.current.loop = true;
     audioRef.current.volume = 0.7;
 
@@ -302,20 +316,30 @@ export default function GridWave({ themeColors, isPlaying }: {
 
   // Initialize Three.js scene (only runs once)
   useEffect(() => {
-    if (!containerRef.current || !themeColors) return;
+    if (!containerRef.current) return;
+
+    const initialThemeColors: ThemeColors = themeColors || {
+      background: '#050708',
+      accent: '#21F4FF',
+      accent2: '#0DC09A',
+      contrast: 1.0,
+      pointSize: 2.0
+    };
 
     const container = containerRef.current;
 
-    const bgColor = hexToRgb(themeColors.background);
-    const accentColor = hexToRgb(themeColors.accent);
-    const accent2Color = hexToRgb(themeColors.accent2 || themeColors.primary || "#1E2A32");
-    const initialPointSize = themeColors.pointSize !== undefined ? themeColors.pointSize : 2.0;
+    const bgColor = hexToRgb(initialThemeColors.background || '#050708');
+    const accentColor = hexToRgb(initialThemeColors.accent);
+    const accent2Color = hexToRgb(initialThemeColors.accent2 || initialThemeColors.primary || "#1E2A32");
+    const initialPointSize = initialThemeColors.pointSize !== undefined ? initialThemeColors.pointSize : 2.0;
+    const initialContrast = initialThemeColors.contrast !== undefined ? initialThemeColors.contrast : 1.0;
     
     // Set initial current colors
     currentColorsRef.current = {
       background: bgColor,
       accent: accentColor,
       accent2: accent2Color,
+      contrast: initialContrast,
       pointSize: initialPointSize
     };
     
@@ -323,6 +347,7 @@ export default function GridWave({ themeColors, isPlaying }: {
       background: bgColor,
       accent: accentColor,
       accent2: accent2Color,
+      contrast: initialContrast,
       pointSize: initialPointSize
     };
 
@@ -345,7 +370,7 @@ export default function GridWave({ themeColors, isPlaying }: {
       u_bg_color: { value: bgColor },
       u_accent_color: { value: accentColor },
       u_primary_color: { value: accent2Color },
-      u_contrast: { value: themeColors.contrast || 1.0 },
+      u_contrast: { value: initialContrast },
       u_audio_intensity: { value: 0.0 },
     };
 
@@ -517,7 +542,7 @@ const fragmentShader = `
       geometry.dispose();
       material.dispose();
     };
-  }, [themeColors]); // Only run once when themeColors is available
+  }, []); // Initialize once and let theme updates interpolate smoothly
 
   // Handle play/pause changes
   useEffect(() => {
