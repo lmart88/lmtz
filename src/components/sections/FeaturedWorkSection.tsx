@@ -10,9 +10,16 @@ export function FeaturedWorkSection() {
     >
       <div className="mx-auto flex flex-col gap-8">
         <ScrollReveal>
-          <h2 className="font-['Playfair_Display'] font-bold text-4xl leading-10 text-[var(--color-primary)] m-0">
-            Featured Work
-          </h2>
+          <div className="flex gap-2 items-center justify-center">
+            <div className="flex flex-col gap-2 items-center justify-center flex-1">
+              <h2 className="font-['Playfair_Display'] font-bold text-4xl leading-[48px] text-[var(--color-primary)] m-0 w-full">
+                Featured Work
+              </h2>
+              <p className="font-['Lato'] text-xl leading-6 text-[var(--color-secondary)] m-0 w-full">
+                10+ years leading end-to-end enterprise design initiatives across industries.              
+              </p>
+            </div>
+          </div>
         </ScrollReveal>
 
         <div className="flex gap-8 items-stretch w-full overflow-x-auto overflow-y-hidden py-1">

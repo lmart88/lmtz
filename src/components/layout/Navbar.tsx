@@ -10,7 +10,7 @@ interface NavLink {
 }
 
 const NAV_LINKS: NavLink[] = [
-  // { label: 'Work', href: '#FeaturedWork' },
+  { label: 'Work', href: '#FeaturedWork' },
   { label: 'Experience', href: '#Experience' },
   // { label: 'Freelance', href: '#Freelance' },
 ];
