@@ -19,7 +19,7 @@ export function Footer() {
             </div>
             <div className="flex flex-col md:flex-row justify-between gap-8">
               <p className="flex flex-row items-center gap-2 font-['Lato'] text-x italic leading-6 text-secondary m-0">
-                <GreenDotIcon className="w-2 h-2 text-[#00D463]" />
+                <GreenDotIcon className="w-2 h-2 text-[#00D463] animate-pulse" />
                 Open to frelance, full-time roles, or just a friendly chat about design and AI.
               </p>
               <div className="flex items-center gap-6">
