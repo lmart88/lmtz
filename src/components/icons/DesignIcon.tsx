@@ -1,10 +1,11 @@
 interface DesignIconProps {
   className?: string;
+  strokeWidth?: number;
 }
 
 export function DesignIcon({ className = '', strokeWidth = 1 }: DesignIconProps) {
   return (
-    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M52.9155 26.4062C52.9155 16.1578 52.9155 11.0336 49.7317 7.8498C46.5479 4.66602 41.4237 4.66602 31.1753 4.66602H25.7402C15.4918 4.66602 10.3676 4.66602 7.18378 7.8498C4 11.0336 4 16.1578 4 26.4062V31.8413C4 42.0897 4 47.2139 7.18378 50.3977C10.0728 53.2867 14.5595 53.5542 23.0227 53.579H24.3814" stroke="currentColor" stroke-width={strokeWidth} stroke-linecap="round" stroke-linejoin="round"/>
     <line x1="22.3594" y1="15.041" x2="28.512" y2="15.041" stroke="currentColor" stroke-width={strokeWidth} stroke-linecap="round"/>
     <line x1="11.4883" y1="15.041" x2="17.6409" y2="15.041" stroke="currentColor" stroke-width={strokeWidth} stroke-linecap="round"/>
