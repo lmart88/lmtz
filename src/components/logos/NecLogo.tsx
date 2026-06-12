@@ -1,10 +1,12 @@
 interface NecLogoProps {
   className?: string;
+  width?: string;
+  height?: string;
 }
 
-export function NecLogo({ className = '' }: NecLogoProps) {
+export function NecLogo({ className = '', width = '132', height = '33' }: NecLogoProps) {
   return (
-    <svg className={className} width="132" height="33" viewBox="0 0 132 33" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} width={width} height={height} viewBox="0 0 132 33" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
     <mask id="mask0_40001273_11775" x="-1" y="-1" width="134" height="35">
     <path d="M131.611 -0.0449219V32.9551H-0.5V-0.0449219H131.611Z" fill="currentColor" stroke="currentColor"/>
     </mask>

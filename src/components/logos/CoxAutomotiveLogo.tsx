@@ -1,10 +1,12 @@
 interface CoxAutomotiveLogoProps {
   className?: string;
+  width?: string;
+  height?: string;
 }
 
-export function CoxAutomotiveLogo({ className = '' }: CoxAutomotiveLogoProps) {
+export function CoxAutomotiveLogo({ className = '', width = '300', height = '32' }: CoxAutomotiveLogoProps) {
   return (
-    <svg className={className} width="300" height="32" viewBox="0 0 300 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} width={width} height={height} viewBox="0 0 300 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
       <mask id="mask0_40001273_11779" x="0" y="0" width="300" height="32">
       <path d="M299.198 0H0V32H299.198V0Z" fill="currentColor"/>
       </mask>

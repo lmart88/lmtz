@@ -1,10 +1,12 @@
 interface JCPenneyLogoProps {
   className?: string;
+  width?: string;
+  height?: string;  
 }
 
-export function JCPenneyLogo({ className = '' }: JCPenneyLogoProps) {
+export function JCPenneyLogo({ className = '', width = '136', height = '32' }: JCPenneyLogoProps) {
   return (
-    <svg className={className}width="136" height="32" viewBox="0 0 136 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} width={width} height={height} viewBox="0 0 136 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
       <mask id="mask0_40001273_11759" x="0" y="0" width="136" height="32">
       <path d="M135.189 0H0V32H135.189V0Z" fill="currentColor"/>
       </mask>

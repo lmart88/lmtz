@@ -2,7 +2,7 @@ import { ScrollReveal } from "../animations/ScrollReveal";
 import { MailIcon } from '../icons/MailIcon';
 import { LinkedInIcon } from '../icons/LinkedInIcon';
 import { GreenDotIcon } from '../icons/GreenDotIcon';
-import { PlayIcon } from '../icons/PlayIcon';
+// import { PlayIcon } from '../icons/PlayIcon';
 
 export function Footer() {
   return (

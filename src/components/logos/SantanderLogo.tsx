@@ -1,10 +1,12 @@
 interface SantanderLogoProps {
   className?: string;
+  width?: string;
+  height?: string;
 }
 
-export function SantanderLogo({ className = '' }: SantanderLogoProps) {
+export function SantanderLogo({ className = '', width = '184', height = '32' }: SantanderLogoProps) {
   return (
-    <svg className={className} width="184" height="32" viewBox="0 0 184 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} width={width} height={height} viewBox="0 0 184 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
       <mask id="mask0_40001273_11796" x="0" y="0" width="184" height="32">
       <path d="M183.6 0H0V32H183.6V0Z" fill="currentColor"/>
       </mask>
