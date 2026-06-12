@@ -77,7 +77,7 @@ export function Navbar() {
             </a>
           ))}
           <a
-            href="#Footer"
+            href="mailto:hello@lmtz.me"
             className="gradient-bg inline-flex items-center justify-center px-4 py-2 rounded-[32px] font-['Lato'] font-bold text-base leading-6 text-[#000d25] no-underline whitespace-nowrap transition-all duration-200 hover:brightness-110"
           >
             Contact Me

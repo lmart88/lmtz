@@ -56,15 +56,15 @@ export function Footer({ isPlaying, setIsPlaying }: { isPlaying: boolean; setIsP
                   type="button"
                   onClick={handlePlayClick}
                   aria-pressed={isPlaying}
-                  className={`opacity-0 flex items-center gap-2 no-underline ${isPlaying ? 'text-[var(--color-accent)]' : ''} transition-colors duration-300 ease-in-out bg-transparent border-0 cursor-pointer p-0`}
+                  className={`opacity-0 flex items-center gap-2 no-underline ${isPlaying ? 'text-[var(--color-accent)]' : 'text-secondary '} transition-colors duration-300 ease-in-out bg-transparent border-0 cursor-pointer p-0`}
                   >
                   <PlayIcon className="w-6 h-6 transition-colors duration-300 ease-in-out" />
                   <span className="font-['Lato'] text-lg leading-6">{isPlaying ? 'Pause' : 'Play'}</span>
                 </button>
               </div>
               <p className="flex flex-row items-center gap-2 font-['Lato'] text-lg leading-6 text-secondary m-0">
-                <GreenDotIcon className="w-2 h-2 text-[#00D463] animate-pulse" />
-                Open to Opportunities
+                <GreenDotIcon className="w-2 h-2 text-[#4BFF9F] animate-pulse" />
+                Open to freelance
               </p>
             </div>
           </div>
