@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { HeroSection } from '../components/sections/HeroSection';
@@ -9,17 +11,24 @@ import { useTheme } from '../context/ThemeContext';
 
 export function HomePage() {
   const gridWaveColors = (useTheme() as any).gridWaveColors;
+  const [isPlaying, setIsPlaying] = useState(false);
+
   return (
     <>
       <Navbar />
-      <GridWave themeColors={gridWaveColors} />
+      <GridWave 
+        themeColors={gridWaveColors} 
+        isPlaying={isPlaying}
+      />
       <main>
         <HeroSection />
         <FeaturedWorkSection />
         <ExperienceSection />
-        {/* <FreelanceSection /> */}
       </main>
-      <Footer />
+      <Footer 
+        isPlaying={isPlaying}
+        setIsPlaying={setIsPlaying}
+      />
     </>
   );
 }
