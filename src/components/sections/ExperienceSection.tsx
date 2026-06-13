@@ -29,7 +29,7 @@ export function ExperienceSection() {
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
-          <div className="bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[8px] p-8 flex flex-col gap-6">
+          <div className="bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[16px] p-8 flex flex-col gap-6">
             {/* About Section */}
             <div className="flex gap-6 items-start pb-4 flex-col md:flex-row">
               <div className="w-[116px] h-[116px] rounded-[72px] flex-shrink-0">

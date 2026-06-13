@@ -64,7 +64,7 @@ export function Footer({ isPlaying, setIsPlaying }: { isPlaying: boolean; setIsP
               </div>
               <p className="flex flex-row items-center gap-2 font-['Lato'] text-lg leading-6 text-secondary m-0">
                 <GreenDotIcon className="w-2 h-2 text-[#4BFF9F] animate-pulse" />
-                Open to freelance
+                Open to opportunities
               </p>
             </div>
           </div>
