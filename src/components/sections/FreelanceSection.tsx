@@ -24,21 +24,21 @@ const services: Service[] = [
   {
     title: 'Usability Audit',
     icon: <UsabilityIcon className="w-full h-full" />,
-    what: 'A detailed PDF report highlighting usability issues and quick fixes for your website or app. Includes a Loom video walkthrough.',
+    what: 'I\'ll send you a clear PDF of usability fixes and chat through it all together in a 30-min call.',
     who: 'Any business with a digital product that feels clunky or underperforms.',
     price: '$500',
   },
   {
     title: 'Web/App Design',
     icon: <DesignIcon className="w-full h-full text-[var(--color-accent)]" />,
-    what: 'A redesigned website/app or just a landing page. Optimized to turn visitors into leads or customers.',
+    what: 'I\'ll refresh your site, app, or landing page so it turns more visitors into happy customers.',
     who: 'Business looking to get measurable ROI from their digital customer touch points.',
     price: '$1500',
   },
   {
     title: 'UX/UI Services',
     icon: <SupportIcon className="w-full h-full text-[var(--color-accent)]" />,
-    what: 'As needed full UX/UI design services with weekly calls, chat access, UX assets, mockups, developer handoff support.',
+    what: 'I\'ve got your back with full UX/UI design, weekly calls, mockups, assets, and dev handoff too.',
     who: 'Business in need of consistent UX support small budgets.',
     price: '$75hr',
   },
@@ -105,7 +105,7 @@ export function FreelanceSection() {
                   </div>
 
 
-                  <div className="flex justify-between gap-2 items-center">
+                  {/* <div className="flex justify-between gap-2 items-center">
                     <div className="flex flex-col">
                       <p className="font-['Lato'] text-md text-secondary m-0">
                         Starting at
@@ -114,7 +114,7 @@ export function FreelanceSection() {
                         {service.price}
                       </p>
                     </div>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             ))}
@@ -159,7 +159,7 @@ export function FreelanceSection() {
                       Execute & Assess
                     </p>
                     <p className="font-['Lato'] text-lg text-[var(--color-secondary)] m-0">
-                      I get to work. You get regular updates, and we review the work as milestones are completed to ensure it meets your goals.
+                      I get to work. You get weekly updates, and we review the work as milestones are completed to ensure it meets your goals.
                     </p>
                   </div>
                 </div>
@@ -185,7 +185,7 @@ export function FreelanceSection() {
 
         {/* Brands I've Designed */}
         <ScrollReveal delay={0.3}>
-          <div className="bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[24px] p-8">
+          <div className="p-8">
             <div className="flex flex-col gap-6">
               <div className="flex gap-4 items-center justify-center mb-4">
                 <div className="h-px flex-1 bg-[var(--color-border)]/50 rounded-[3px]" />
@@ -197,16 +197,16 @@ export function FreelanceSection() {
 
               <div className="flex flex-wrap items-center justify-center gap-6">
                 <div className="text-secondary">
-                  <MasonsLogo className="h-full w-auto" width="250" height="80" />
+                  <MasonsLogo className="h-auto w-full" />
                 </div>
                 <div className="text-secondary">
-                  <UptownDogLogo className="h-full w-auto" width="250" height="80" />
+                  <UptownDogLogo className="h-auto w-full" />
                 </div>
                 <div className="text-secondary">
-                  <MezaLawFirmLogo className="h-full w-auto" width="250" height="80" />
+                  <MezaLawFirmLogo className="h-auto w-full" />
                 </div>
                 <div className="text-secondary">
-                  <PrecisionContactLogo className="h-full w-auto" width="250" height="80" />
+                  <PrecisionContactLogo className="h-auto w-full" />
                 </div>
               </div>
             </div>

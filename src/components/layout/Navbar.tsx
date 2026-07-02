@@ -12,7 +12,7 @@ interface NavLink {
 const NAV_LINKS: NavLink[] = [
   { label: 'Work', href: '#FeaturedWork' },
   { label: 'Experience', href: '#Experience' },
-  // { label: 'Freelance', href: '#Freelance' },
+  { label: 'Freelance', href: '#Freelance' },
 ];
 
 export function Navbar() {
@@ -38,7 +38,7 @@ export function Navbar() {
   // Auto-close if viewport grows past the mobile breakpoint
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768 && menuOpen) setMenuOpen(false);
+      if (window.innerWidth >= 843 && menuOpen) setMenuOpen(false);
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -77,7 +77,7 @@ export function Navbar() {
             </a>
           ))}
           <a
-            href="mailto:hello@lmtz.me"
+            href="mailto:luis@lmtz.me"
             className="gradient-bg inline-flex items-center justify-center px-4 py-2 rounded-[32px] font-['Lato'] font-bold text-base leading-6 text-[#000d25] no-underline whitespace-nowrap transition-all duration-200 hover:brightness-110"
           >
             Contact Me
@@ -123,7 +123,7 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="mailto:hello@lmtz.me"
+              href="mailto:luis@lmtz.me"
               onClick={closeMenu}
               className="gradient-bg inline-flex items-center justify-center px-6 py-3 rounded-[32px] font-['Lato'] font-bold text-base leading-6 text-[#0e1214] no-underline whitespace-nowrap transition-all duration-200 hover:brightness-110"
             >
