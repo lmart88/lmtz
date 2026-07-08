@@ -225,7 +225,7 @@ export default function GridWave({ themeColors, isPlaying }: {
   // Initialize audio on component mount
   useEffect(() => {
     // Create audio element with default music file from public folder
-    audioRef.current = new Audio("../../../Boris_Brejcha_Minimal_Techno.mp3");
+    audioRef.current = new Audio("../../../Everlast.mp3");
     // audioRef.current = new Audio("../Boris_Brejcha_Minimal_Techno.mp3");
     audioRef.current.loop = true;
     audioRef.current.volume = 0.7;

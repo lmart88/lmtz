@@ -65,8 +65,8 @@ export function Navbar() {
           LMTZ
         </a>
 
-        {/* Desktop: links + theme picker (≥ 768px) */}
-        <div className="hidden md:flex items-center gap-6">
+        {/* Desktop: links + theme picker (≥ 843px) */}
+        <div className="hidden menu:flex items-center gap-6">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -85,8 +85,8 @@ export function Navbar() {
           <ThemePicker />
         </div>
 
-        {/* Mobile: theme picker + menu icon (< 768px) */}
-        <div className="flex md:hidden items-center gap-3">
+        {/* Mobile: theme picker + menu icon (< 843px) */}
+        <div className="flex menu:hidden items-center gap-3">
           <ThemePicker />
           <button
             type="button"
@@ -110,7 +110,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden fixed inset-0 z-[99] bg-[var(--color-background)]/95 flex flex-col items-center justify-center gap-8 px-6"
+            className="menu:hidden fixed inset-0 z-[99] bg-[var(--color-background)]/95 flex flex-col items-center justify-center gap-8 px-6"
           >
             {NAV_LINKS.map((link) => (
               <a
