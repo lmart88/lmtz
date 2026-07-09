@@ -35,7 +35,7 @@ export function Footer({ isPlaying, setIsPlaying }: { isPlaying: boolean; setIsP
             <div className="flex flex-col md:flex-row justify-between gap-8">
               <div className="flex items-center gap-6">
                 <a
-                  href="mailto:hello@lmtz.me"
+                  href="mailto:luis@lmtz.me"
                   className="flex items-center gap-2 no-underline text-secondary hover:text-[var(--color-accent)] transition-colors duration-300 ease-in-out"
                 >
                   <MailIcon className="w-6 h-6" />
@@ -56,7 +56,7 @@ export function Footer({ isPlaying, setIsPlaying }: { isPlaying: boolean; setIsP
                   type="button"
                   onClick={handlePlayClick}
                   aria-pressed={isPlaying}
-                  className={`opacity-100 flex items-center gap-2 no-underline ${isPlaying ? 'text-[var(--color-accent)]' : 'text-secondary '} transition-colors duration-300 ease-in-out bg-transparent border-0 cursor-pointer p-0`}
+                  className={`opacity-0 flex items-center gap-2 no-underline ${isPlaying ? 'text-[var(--color-accent)]' : 'text-secondary '} transition-colors duration-300 ease-in-out bg-transparent border-0 cursor-pointer p-0`}
                   >
                   <PlayIcon className="w-6 h-6 transition-colors duration-300 ease-in-out" />
                   <span className="font-['Lato'] text-lg leading-6">{isPlaying ? 'Pause' : 'Play'}</span>

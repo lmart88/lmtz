@@ -15,6 +15,7 @@ const NAV_LINKS: NavLink[] = [
   { label: 'Freelance', href: '#Freelance' },
 ];
 
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -49,8 +50,8 @@ export function Navbar() {
   return (
     <>
       <nav
-        className={`sticky top-0 left-0 right-0 z-[100] px-6 md:px-16 lg:px-24 py-6 flex items-center justify-between transition-all duration-300 ${
-          scrolled ? 'backdrop-blur-[14px]' : 'backdrop-blur-[4px]'
+        className={`top-0 left-0 right-0 z-[100] px-6 md:px-16 lg:px-24 py-6 flex items-center justify-between transition-all duration-300 ${
+          scrolled ? 'backdrop-blur-[14px] fixed': 'backdrop-blur-[4px]'
         }`}
       >
         {/* Left: Logo */}

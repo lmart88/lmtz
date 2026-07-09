@@ -189,23 +189,23 @@ export function FreelanceSection() {
             <div className="flex flex-col gap-6">
               <div className="flex gap-4 items-center justify-center mb-4">
                 <div className="h-px flex-1 bg-[var(--color-border)]/50 rounded-[3px]" />
-                <h3 className="font-['Lato'] font-bold text-2xl text-[var(--color-primary)] m-0 whitespace-nowrap">
+                <h3 className="font-['Lato'] font-bold text-2xl text-[var(--color-secondary)] m-0 whitespace-nowrap">
                   Brands I've Designed
                 </h3>
                 <div className="h-px flex-1 bg-[var(--color-border)]/50 rounded-[3px]" />
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-6">
-                <div className="text-secondary">
+                <div className="text-primary">
                   <MasonsLogo className="h-auto w-full" />
                 </div>
-                <div className="text-secondary">
+                <div className="text-primary">
                   <UptownDogLogo className="h-auto w-full" />
                 </div>
-                <div className="text-secondary">
+                <div className="text-primary">
                   <MezaLawFirmLogo className="h-auto w-full" />
                 </div>
-                <div className="text-secondary">
+                <div className="text-primary">
                   <PrecisionContactLogo className="h-auto w-full" />
                 </div>
               </div>
