@@ -18,7 +18,8 @@
       "Bash(curl -s \"https://www.figma.com/api/mcp/asset/0c2538ce-7304-47b8-8af7-434611d92bef\" -o /tmp/menu_icon.svg)",
       "Bash(echo \"exit: $?\")",
       "Bash(pkill -f \"vite\")",
-      "Bash(rm -f /tmp/navbar_dev.log)"
+      "Bash(rm -f /tmp/navbar_dev.log)",
+      "Bash(open *)"
     ]
   }
 }
