@@ -1,6 +1,15 @@
-import { motion } from 'framer-motion';
+import { useState, Suspense } from 'react';
+import { Document, Page } from 'react-pdf';
+import * as pdfjsLib from 'pdfjs-dist';
 import type { Project } from '../../types';
 import { MetricBadge } from './MetricBadge';
+import 'react-pdf/dist/Page/AnnotationLayer.css';
+import 'react-pdf/dist/Page/TextLayer.css';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+  'pdfjs-dist/build/pdf.worker.mjs',
+  import.meta.url
+).toString();
 
 interface ProjectCardProps {
   project: Project;
@@ -8,37 +17,51 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
+
+  const handlePrevPage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentPage((prev) => Math.max(1, prev - 1));
+  };
+
+  const handleNextPage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentPage((prev) => Math.min(totalPages, prev + 1));
+  };
+
+  const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
+    setTotalPages(numPages);
+  };
+
+  const isPDFUrl = project.url.endsWith('.pdf');
+
   return (
-    <a href={project.url} target="_blank" rel="noopener noreferrer">
-      <div className="bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[24px] flex flex-col h-full md:w-[536px] xs:w-[352px] p-6 group duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:bg-[var(--color-container)]">
-        {/* Image block */}
-        <div className="relative w-full h-[300px] overflow-hidden gradient-bg p-6 rounded-t-[16px] flex-shrink-0 bg-opacity-75 transition-all duration-300 ease-in-out group-hover:opacity-100">
-          {/* The image is intentionally oversized and positioned to create a dynamic, off-center effect */}
-          <div className="absolute inset-[24px_0_0_24px] rounded-t-[4px] overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.25)]">
-            <motion.img
-              src={project.screenshot}
-              alt={project.screenshotAlt}
-              loading="lazy"
-              transition={{ duration: 0.5, ease: 'easeInOut' }}
-              className="absolute top-0 left-0 w-[115%] h-[160%] object-cover object-top-left"
-            />
-            {/* <video 
-              src={project.demoVideo} 
-              width="100%" 
-              height="auto" 
-              controls={false}
-              autoPlay 
-              loop 
-              muted 
-              className="absolute top-0 left-0 w-[115%] h-[160%] object-cover object-top-left"
-              // poster="/images/thumbnail.jpg"
-            >
-              Your browser does not support the video tag.
-            </video> */}
-          </div>
+    <div className="relative">
+      <div className="bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[24px] flex flex-col h-full w-full p-8 group duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-container)]">
+        {/* PDF/Image block */}
+        <div className="relative w-full h-96 hover:h-120 transition-[height] duration-300 ease-out overflow-hidden rounded-[16px] flex-shrink-0 bg-white mb-6 shadow-[0_4px_12px_rgba(0,0,0,0.25)] flex items-center justify-center">
+          
+            <Suspense fallback={<div className="w-full h-full flex items-center justify-center">Loading PDF...</div>}>
+              <Document file={project.url} onLoadSuccess={onDocumentLoadSuccess} loading={<div className="w-full h-full flex items-center justify-center text-[var(--color-background)]">Loading...</div>}>
+                <Page pageNumber={currentPage} width={912} />
+              </Document>
+            </Suspense>
+          
+          {/* Navigation arrows for PDF */}
+          {isPDFUrl && totalPages > 1 && (
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-4 items-center z-10">
+              <button onClick={handlePrevPage} disabled={currentPage === 1} className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
+                <span className="text-[#21f4ff] font-bold text-lg">←</span>
+              </button>
+              <button onClick={handleNextPage} disabled={currentPage === totalPages} className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
+                <span className="text-[#21f4ff] font-bold text-lg">→</span>
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="py-8 xs:px-0 flex flex-col gap-4 flex-1">
+        <div className="flex flex-col gap-4 flex-1">
           <div className="flex flex-col gap-2">
             <div className="flex items-center flex-wrap gap-2 font-['Lato'] text-base text-[var(--color-secondary)]">
               <span className="font-bold opacity-80">{project.company}</span>
@@ -59,13 +82,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </p>
           </div>
 
-          <div className="flex xs:flex-col md:flex-row gap-6 justify-between items-start pt-2 flex-wrap">
+          <div className="flex flex-wrap gap-6 justify-start items-start pt-2">
             {project.metrics.map((metric) => (
               <MetricBadge key={metric.label} value={metric.value} label={metric.label} />
             ))}
           </div>
         </div>
       </div>
-    </a>  
+      
+    </div>
   );
 }

@@ -12,10 +12,10 @@ export const projects: Project[] = [
       { value: '83%', label: 'Task Completion' },
       { value: '3.5hrs/wk', label: 'Time Saved' },
     ],
-    screenshot: '/assets/screenshot-ziosk.png',
+    screenshot: '/assets/imgs/screenshot-ziosk.png',
     screenshotAlt: 'AI Insight Engine dashboard showing task management and analytics',
     demoVideo: 'https://lmtz.me/files/demo-ziosk-gem.mp4',
-    url: '/files/casestudy-gem.pdf',
+    url: '/assets/pdfs/lmtz-intro-deck.pdf',
   },
   {
     id: 'cox-automotive',
@@ -28,10 +28,10 @@ export const projects: Project[] = [
       { value: '+40%', label: 'Workflow Efficiency' },
       { value: '$3M', label: 'Cost Savings' },
     ],
-    screenshot: '/assets/screenshot-cox.png',
+    screenshot: '/assets/imgs/screenshot-cox.png',
     screenshotAlt: 'Enterprise data export interface showing inventory management table',
     demoVideo: 'https://lmtz.me/files/demo-cox-dataexport.mp4',
-    url: '/files/casestudy-dataexports.pdf'
+    url: '/assets/pdfs/lmtz-intro-deck.pdf'
   },
   {
     id: 'nec',
@@ -44,9 +44,9 @@ export const projects: Project[] = [
       { value: '+30%', label: 'Verification Rate' },
       { value: '+99.98', label: 'Accuracy' },
     ],
-    screenshot: '/assets/screenshot-nec.png',
+    screenshot: '/assets/imgs/screenshot-nec.png',
     screenshotAlt: 'Passenger verification kiosk showing ID document capture interface',
     demoVideo: 'https://lmtz.me/files/demo-nec-passengerkiosk.mp4',
-    url: '/files/casestudy-passengerkiosk.pdf'
+    url: '/assets/pdfs/lmtz-intro-deck.pdf'
   },
 ];

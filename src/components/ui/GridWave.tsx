@@ -225,14 +225,14 @@ export default function GridWave({ themeColors, isPlaying }: {
   // Initialize audio on component mount
   useEffect(() => {
     // Create audio element with default music file from public folder
-    audioRef.current = new Audio("../../../Boris_Brejcha_Minimal_Techno.mp3");
+    audioRef.current = new Audio("../../../assets/music/Everlast.mp3");
     // audioRef.current = new Audio("../Boris_Brejcha_Minimal_Techno.mp3");
     audioRef.current.loop = true;
     audioRef.current.volume = 0.7;
 
     audioRef.current.addEventListener('error', (e) => {
       console.error('Audio failed to load:', e);
-      console.log('Make sure the file exists at: /Boris_Brejcha_Minimal_Techno.mp3');
+      console.log('Make sure the file exists.');
     });
 
     audioRef.current.addEventListener('canplaythrough', () => {
