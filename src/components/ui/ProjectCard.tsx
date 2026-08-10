@@ -1,4 +1,4 @@
-import { useState, Suspense, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Document, Page } from 'react-pdf';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as pdfjsLib from 'pdfjs-dist';
@@ -17,21 +17,31 @@ interface ProjectCardProps {
   highlighted?: boolean;
 }
 
+// Standard carousel motion: next => outgoing exits left, incoming enters from
+// right. Passed through AnimatePresence's `custom` so the exiting page resolves
+// against the CURRENT direction — without it, AnimatePresence hands the exiting
+// child the props it was rendered with, i.e. the direction from before the click.
+const slideVariants = {
+  enter: (direction: number) => ({ x: direction > 0 ? 100 : -100 }),
+  center: { x: 0 },
+  exit: (direction: number) => ({ x: direction > 0 ? -100 : 100 }),
+};
+
 export function ProjectCard({ project }: ProjectCardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-  const [containerWidth, setContainerWidth] = useState(912);
-  const [direction, setDirection] = useState(0);
+  const [pageWidth, setPageWidth] = useState(0);
+  const [direction, setDirection] = useState(1);
 
-  const handlePrevPage = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
+  const goToPrevPage = () => {
+    if (currentPage <= 1) return;
     setDirection(-1);
     setCurrentPage((prev) => Math.max(1, prev - 1));
   };
 
-  const handleNextPage = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
+  const goToNextPage = () => {
+    if (currentPage >= totalPages) return;
     setDirection(1);
     setCurrentPage((prev) => Math.min(totalPages, prev + 1));
   };
@@ -46,28 +56,39 @@ export function ProjectCard({ project }: ProjectCardProps) {
     const distance = info.offset.x;
     const velocity = info.velocity.x;
 
-    if (Math.abs(distance) > swipeThreshold || Math.abs(velocity) > swipeVelocityThreshold) {
-      if (distance > 0 || velocity > swipeVelocityThreshold) {
-        setDirection(-1);
-        setCurrentPage((prev) => Math.max(1, prev - 1));
-      } else if (distance < 0 || velocity < -swipeVelocityThreshold) {
-        setDirection(1);
-        setCurrentPage((prev) => Math.min(totalPages, prev + 1));
-      }
-    }
+    // Decide intent from whichever signal crossed its threshold, then use that
+    // same signal's sign — mixing them lets a left drag with a right-ward
+    // flick-back resolve to "previous".
+    const swipedFarEnough = Math.abs(distance) > swipeThreshold;
+    const flickedFastEnough = Math.abs(velocity) > swipeVelocityThreshold;
+    const signal = flickedFastEnough ? velocity : swipedFarEnough ? distance : 0;
+
+    if (signal > 0) goToPrevPage();
+    else if (signal < 0) goToNextPage();
   };
 
+  // Track the card's content-box width so pages re-render at the right scale on
+  // resize, not just at mount. contentRect excludes the card's padding, so this
+  // is already the space a page can occupy.
   useEffect(() => {
-    if (containerRef.current) {
-      setContainerWidth(containerRef.current.offsetWidth);
-    }
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new ResizeObserver(([entry]) => {
+      setPageWidth(entry.contentRect.width);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const isPDFUrl = project.url.endsWith('.pdf');
 
+  const preloadNextPage = currentPage < totalPages ? currentPage + 1 : null;
+  const preloadPrevPage = currentPage > 1 ? currentPage - 1 : null;
+
   return (
     <div className="relative">
-      <div ref={containerRef} className="group bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[24px] flex flex-col h-full w-full p-8 group duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-container)]">
+      <div ref={containerRef} className="group bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[24px] flex flex-col h-full w-full p-8 duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-container)]">
         {/* PDF/Image block */}
         <motion.div
           className="relative flex w-full h-96 overflow-hidden rounded-[16px] flex-shrink-0 bg-white mb-6 shadow-[0_4px_12px_rgba(0,0,0,0.25)] items-center justify-center cursor-grab active:cursor-grabbing"
@@ -77,38 +98,63 @@ export function ProjectCard({ project }: ProjectCardProps) {
           dragConstraints={{ left: 0, right: 0 }}
           onDragEnd={handleDragEnd}
           animate={{ x: 0 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 30, duration: 0.3, ease: "easeInOut" }}
+          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           layout
         >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentPage}
-                initial={{ opacity: 1, x: direction > 0 ? 100 : -100 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 1, x: direction > 0 ? 100 : -100 }}
-                transition={{ duration: 0.5, ease: 'easeInOut' }}
-                className="flex items-center justify-center"
+              <Document
+                file={project.url}
+                onLoadSuccess={onDocumentLoadSuccess}
+                loading={<div className="w-full h-full flex items-center justify-center">Loading...</div>}
+                error={<div className="w-full h-full flex items-center justify-center">Preview unavailable</div>}
               >
-                <Suspense fallback={<div className="w-full h-full flex items-center justify-center">Loading PDF...</div>}>
-                  <Document 
-                    file={project.url} 
-                    onLoadSuccess={onDocumentLoadSuccess} 
-                    loading={
-                      <div className="w-full h-320 items-center justify-center text-[var(--color-background)]">Loading...</div>
-                      }>
-                    <Page pageNumber={currentPage} width={containerWidth - 64} />
-                  </Document>
-                </Suspense>
-              </motion.div>
-            </AnimatePresence>
+                {/* Render current page + adjacent pages stacked. Held back until
+                    the card is measured — react-pdf reads width={0} as "use the
+                    page's intrinsic size", which would flash at full scale. */}
+                {pageWidth > 0 && preloadPrevPage !== null && (
+                  <div className="absolute inset-0 opacity-0 pointer-events-none" aria-hidden="true">
+                    <Page
+                      pageNumber={preloadPrevPage}
+                      width={pageWidth}
+                      renderTextLayer={false}
+                      renderAnnotationLayer={false}
+                    />
+                  </div>
+                )}
+
+                <AnimatePresence mode="wait" custom={direction} initial={false}>
+                  <motion.div
+                    key={currentPage}
+                    custom={direction}
+                    variants={slideVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.5, ease: 'easeInOut' }}
+                    className="flex items-center justify-center"
+                  >
+                    {pageWidth > 0 && <Page pageNumber={currentPage} width={pageWidth} />}
+                  </motion.div>
+                </AnimatePresence>
+
+                {pageWidth > 0 && preloadNextPage !== null && (
+                  <div className="absolute inset-0 opacity-0 pointer-events-none" aria-hidden="true">
+                    <Page
+                      pageNumber={preloadNextPage}
+                      width={pageWidth}
+                      renderTextLayer={false}
+                      renderAnnotationLayer={false}
+                    />
+                  </div>
+                )}
+              </Document>
 
           {/* Navigation arrows for PDF */}
           {isPDFUrl && totalPages > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-4 items-center z-10 hidden group-hover:block xs:block">
-              <button onClick={(e) => handlePrevPage(e)} disabled={currentPage === 1} className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 gap-4 items-center z-10 hidden group-hover:flex xs:flex">
+              <button onPointerDownCapture={(e) => e.stopPropagation()} onClick={goToPrevPage} disabled={currentPage === 1} aria-label="Previous page" className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
                 <span className="text-[#21f4ff] font-bold text-lg">←</span>
               </button>
-              <button onClick={(e) => handleNextPage(e)} disabled={currentPage === totalPages} className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
+              <button onPointerDownCapture={(e) => e.stopPropagation()} onClick={goToNextPage} disabled={currentPage === totalPages} aria-label="Next page" className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
                 <span className="text-[#21f4ff] font-bold text-lg">→</span>
               </button>
             </div>
@@ -150,7 +196,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </div>
         </div>
       </div>
-      
     </div>
   );
 }

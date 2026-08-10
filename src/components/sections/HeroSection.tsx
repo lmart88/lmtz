@@ -22,7 +22,7 @@ export function HeroSection() {
           {/* Profile photo */}
           <div className="w-24 h-24 rounded-[72px] overflow-hidden flex-shrink-0 relative">
             <img
-              src="/assets/profile.png"
+              src="/assets/imgs/profile.png"
               alt="Luis Martinez"
             />
           </div>
