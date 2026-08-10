@@ -75,7 +75,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     if (!el) return;
 
     const observer = new ResizeObserver(([entry]) => {
-      setPageWidth(entry.contentRect.width);
+      setPageWidth(entry.contentRect.width-40);
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -88,19 +88,52 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <div className="relative">
-      <div ref={containerRef} className="group bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[24px] flex flex-col h-full w-full p-8 duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-container)]">
+      <div ref={containerRef} className="group h-96 bg-[var(--color-container)]/60 border border-[var(--color-border)] rounded-[24px] flex flex-col overflow-hidden h-full w-full p-8 duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-container)]">
+       
+       {/* Project info */}
+        <div className="flex flex-col gap-4 flex-1 pb-8">
+          <div className="flex flex-col">
+          
+            <h3 className="font-['Playfair_Display'] font-bold text-3xl leading-10 text-[var(--color-primary)] m-0">
+              {project.projectTitle}
+            </h3>
+
+            <div className="flex items-center flex-wrap gap-2 font-['Lato'] text-base text-[var(--color-secondary)]">
+              <span className="font-bold opacity-80">{project.company}</span>
+              <span className="opacity-80">/</span>
+              <div className="flex flex-wrap gap-1 shrink-0">
+                {project.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+            </div>
+
+            <p className="font-['Lato'] font-normal text-lg leading-6 text-[var(--color-primary)] m-0">
+              {project.description}
+            </p>
+          </div>
+
+          {/* 
+            <div className="flex flex-wrap gap-6 justify-start items-start pt-2">
+              {project.metrics.map((metric) => (
+                <MetricBadge key={metric.label} value={metric.value} label={metric.label} />
+              ))}
+            </div> 
+          */}
+        </div>
+
         {/* PDF/Image block */}
         <motion.div
-          className="relative flex w-full h-96 overflow-hidden rounded-[16px] flex-shrink-0 bg-white mb-6 shadow-[0_4px_12px_rgba(0,0,0,0.25)] items-center justify-center cursor-grab active:cursor-grabbing"
+          className="relative flex h-96 overflow-hidden rounded-[16px] flex-shrink-0 mb-6 shadow-[0_4px_12px_rgba(0,0,0,0.25)] items-start justify-center cursor-grab active:cursor-grabbing group-hover:h-auto [interpolate-size:allow-keywords] duration-300 ease-in-out transition-[height]"
           drag="x"
           dragElastic={0.2}
-          whileHover={{ height: 'auto' }}
           dragConstraints={{ left: 0, right: 0 }}
           onDragEnd={handleDragEnd}
           animate={{ x: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           layout
         >
+          <div className="gradient-bg p-4 w-full rounded-[16px] flex items-start justify-center overflow-hidden">
               <Document
                 file={project.url}
                 onLoadSuccess={onDocumentLoadSuccess}
@@ -111,7 +144,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                     the card is measured — react-pdf reads width={0} as "use the
                     page's intrinsic size", which would flash at full scale. */}
                 {pageWidth > 0 && preloadPrevPage !== null && (
-                  <div className="absolute inset-0 opacity-0 pointer-events-none" aria-hidden="true">
+                  <div className="absolute inset-0 opacity-0 pointer-events-none rounded-[16px] overflow-hidden" aria-hidden="true">
                     <Page
                       pageNumber={preloadPrevPage}
                       width={pageWidth}
@@ -130,7 +163,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                     animate="center"
                     exit="exit"
                     transition={{ duration: 0.5, ease: 'easeInOut' }}
-                    className="flex items-center justify-center"
+                    className="flex items-center justify-center rounded-[8px] overflow-hidden w-full h-full"
                   >
                     {pageWidth > 0 && <Page pageNumber={currentPage} width={pageWidth} />}
                   </motion.div>
@@ -147,7 +180,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   </div>
                 )}
               </Document>
-
+            </div>    
+            
           {/* Navigation arrows for PDF */}
           {isPDFUrl && totalPages > 1 && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 gap-4 items-center z-10 hidden group-hover:flex xs:flex">
@@ -167,34 +201,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </div>
           )}
         </motion.div>
-
-        <div className="flex flex-col gap-4 flex-1">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center flex-wrap gap-2 font-['Lato'] text-base text-[var(--color-secondary)]">
-              <span className="font-bold opacity-80">{project.company}</span>
-              <span className="opacity-80">/</span>
-              <div className="flex flex-wrap gap-1 shrink-0">
-                {project.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </div>
-
-            <h3 className="font-['Playfair_Display'] font-bold text-3xl leading-10 text-[var(--color-primary)] m-0">
-              {project.projectTitle}
-            </h3>
-
-            <p className="font-['Lato'] font-normal text-lg leading-6 text-[var(--color-secondary)] m-0">
-              {project.description}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-6 justify-start items-start pt-2">
-            {project.metrics.map((metric) => (
-              <MetricBadge key={metric.label} value={metric.value} label={metric.label} />
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );

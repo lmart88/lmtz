@@ -157,7 +157,10 @@ body {
     var(--color-accent),
     var(--color-accent-dark)
     );
-    transition: 
+    transition-property: --color-accent, --color-accent-dark;
+    transition-duration: var(--transition-speed);
+    transition-timing-function: var(--transition-timing);
+    /* transition: 
       --color-accent var(--transition-speed) var(--transition-timing),
-      --color-accent-dark var(--transition-speed) var(--transition-timing);
+      --color-accent-dark var(--transition-speed) var(--transition-timing); */
 }
