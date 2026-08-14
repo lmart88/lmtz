@@ -3,7 +3,6 @@ import { Document, Page } from 'react-pdf';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as pdfjsLib from 'pdfjs-dist';
 import type { Project } from '../../types';
-import { MetricBadge } from './MetricBadge';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
 
@@ -139,7 +138,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <Document
                 file={project.url}
                 onLoadSuccess={onDocumentLoadSuccess}
-                loading={<div className="w-full h-full flex items-center justify-center">loading /storytelling skill...</div>}
+                loading={<div className="w-full h-full flex items-center justify-center">loading /storytelling skill..</div>}
                 error={<div className="w-full h-full flex items-center justify-center">Preview unavailable</div>}
               >
                 {/* Render current page + adjacent pages stacked. Held back until
