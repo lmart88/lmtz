@@ -33,6 +33,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const [totalPages, setTotalPages] = useState(0);
   const [pageWidth, setPageWidth] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [isPdfLoaded, setIsPdfLoaded] = useState(false);
 
   const goToPrevPage = () => {
     if (currentPage <= 1) return;
@@ -48,6 +49,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
     setTotalPages(numPages);
+    setIsPdfLoaded(true);
   };
 
   const handleDragEnd = (_: unknown, info: { offset: { x: number }; velocity: { x: number } }) => {
@@ -137,7 +139,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <Document
                 file={project.url}
                 onLoadSuccess={onDocumentLoadSuccess}
-                loading={<div className="w-full h-full flex items-center justify-center">Loading...</div>}
+                loading={<div className="w-full h-full flex items-center justify-center">loading /storytelling skill...</div>}
                 error={<div className="w-full h-full flex items-center justify-center">Preview unavailable</div>}
               >
                 {/* Render current page + adjacent pages stacked. Held back until
@@ -185,10 +187,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {/* Navigation arrows for PDF */}
           {isPDFUrl && totalPages > 1 && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 gap-4 items-center z-10 hidden group-hover:flex xs:flex">
-              <button onPointerDownCapture={(e) => e.stopPropagation()} onClick={goToPrevPage} disabled={currentPage === 1} aria-label="Previous page" className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
+              <button onPointerDownCapture={(e) => e.stopPropagation()} onClick={goToPrevPage} disabled={currentPage === 1 || !isPdfLoaded} aria-label="Previous page" className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
                 <span className="text-[#21f4ff] font-bold text-lg">←</span>
               </button>
-              <button onPointerDownCapture={(e) => e.stopPropagation()} onClick={goToNextPage} disabled={currentPage === totalPages} aria-label="Next page" className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
+              <button onPointerDownCapture={(e) => e.stopPropagation()} onClick={goToNextPage} disabled={currentPage === totalPages || !isPdfLoaded} aria-label="Next page" className="bg-[var(--color-background)] hover:bg-[var(--color-background)]/80 disabled:opacity-50 p-3 rounded-full transition-all">
                 <span className="text-[#21f4ff] font-bold text-lg">→</span>
               </button>
             </div>
@@ -197,7 +199,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {/* Page indicator */}
           {isPDFUrl && totalPages > 1 && (
             <div className="absolute top-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm font-medium pointer-events-none">
-              {currentPage} / {totalPages}
+              {!isPdfLoaded ? 'Loading…' : `${currentPage} / ${totalPages}`}
             </div>
           )}
         </motion.div>
