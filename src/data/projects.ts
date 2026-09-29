@@ -6,7 +6,7 @@ export const projects: Project[] = [
     company: 'Ziosk',
     tags: ['#AI', '#Responsive', '#ServiceIndustry'],
     projectTitle: 'Guest Experience Manager',
-    description: 'Helping restaurant operator identify core operation issues within thousands of weekly guest surveys.',
+    description: 'Helping restaurant operators identify core operation issues within thousands of weekly guest surveys.',
     metrics: [
       { value: '100%', label: 'Comprehension' },
       { value: '83%', label: 'Task Completion' },
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     company: 'Cox Automotive',
     tags: ['#B2B', '#CustomerService', '#Automotive'],
     projectTitle: 'Enterprise Data Export',
-    description: 'Streamlining the user workflow unlocking $3M in Cost savings.',
+    description: 'Empowering customer service teams with a robust enterprise solution for managing thousands of vehicle data points.',
     metrics: [
       { value: '100%', label: 'Task Completion' },
       { value: '+40%', label: 'Workflow Efficiency' },
@@ -38,7 +38,7 @@ export const projects: Project[] = [
     company: 'NEC',
     tags: ['#ProductDesign', '#Desktop & Kiosk', '#Travel'],
     projectTitle: 'Passenger Verification Kiosk',
-    description: 'Designing an efficient TSA and passenger security kiosk interface.',
+    description: 'Optimizing the TSA & passenger verification process with a state-of-the-art facial recognition security kiosk interface.',
     metrics: [
       { value: '+33%', label: 'Operational Efficiency' },
       { value: '+30%', label: 'Verification Rate' },

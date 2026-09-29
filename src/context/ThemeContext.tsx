@@ -28,6 +28,7 @@ interface ThemePair {
 interface GridWaveColors {
   accent: string;
   accent2: string;
+  contrast: number;
   pointSize: number;
 }
 
@@ -78,7 +79,7 @@ const themePairs: ThemePair[] = [
         accent: '#21F4FF',
         accent2: '#0DC09A',
         contrast: 1.3,
-        pointSize: 3.5,
+        pointSize: 2.5,
       }
     }
   },
@@ -106,7 +107,7 @@ const themePairs: ThemePair[] = [
         accent: '#F4D818',
         accent2: '#E89F38',
         contrast: 5,
-        pointSize: 3.5,
+        pointSize: 2.5,
       }
     }
   },
@@ -134,7 +135,7 @@ const themePairs: ThemePair[] = [
         accent: '#FC1B88',
         accent2: '#E63FF6',
         contrast: 1.3,
-        pointSize: 3.5,
+        pointSize: 2.5,
       }
     }
   },
@@ -187,6 +188,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     return {
       accent: theme?.gridwave?.accent || allThemes[0]?.gridwave?.accent || '#21F4FF',
       accent2: theme?.gridwave?.accent2 || allThemes[0]?.gridwave?.accent2 || '#0DC09A',
+      contrast: theme?.gridwave?.contrast || 1.0,
       pointSize: theme?.gridwave?.pointSize || 2.0,
     };
   };

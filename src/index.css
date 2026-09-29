@@ -14,10 +14,14 @@
 
 @theme {
   /* Base Colors */
-  --foam-color: #F7FCFE;
-  --polo-blue-color: #8DB5CA;
-  --woodsmoke-color: #0E1214;
-  --blue-bayoux-color: #4A6371; 
+  --aqua-000: #FFFFFF;
+  --aqua-100: #F7FCFE;
+  --aqua-300: #D1E3EC;
+  --aqua-600: #8DB5CA;
+  --aqua-700: #4A6371; 
+  --aqua-750: #2A363D; 
+  --aqua-800: #171E21;
+  --aqua-900: #0E1214;
   
   /* Accent Colors */
   --aqua-color: #21F4FF;
@@ -28,19 +32,34 @@
   --vice-color-dark: #E63FF6;
 
   /* Default Theme (Dark Aqua) */
-  --color-primary: var(--foam-color);
-  --color-secondary: var(--polo-blue-color);
-  --color-background: var(--woodsmoke-color);
-  --color-border: var(--blue-bayoux-color);
+  --color-primary: var(--aqua-100);
+  --color-secondary: var(--aqua-600);
+  --color-background: var(--aqua-900);
+  --color-container: var(--aqua-800);
+  --color-border: var(--aqua-750);
   --color-accent: var(--aqua-color);
   --color-accent-dark: var(--aqua-dark-color);
   
+  /* Fonts */
   --font-lato: "Lato", sans-serif;
   --font-playfair: "Playfair Display", serif;
 
+/* Font Sizes */
+  --text-md: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 2rem; /* 32px */
+  --text-4xl: 2.5rem; /* 40px */
+  --text-5xl: 3rem; /* 48px */
+  --text-6xl: 3.875rem; /* 64px */
+
+  
+  /* Breakpoints */
   --breakpoint-xs: 375px;
   --breakpoint-sm: 414px;
   --breakpoint-md: 768px;
+  --breakpoint-menu: 843px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
@@ -63,28 +82,31 @@
   --color-accent-dark: var(--vice-color-dark);
 }
 [data-theme="light-aqua"] {
-  --color-primary: var(--woodsmoke-color);
-  --color-secondary: var(--blue-bayoux-color);
-  --color-background: var(--foam-color);
-  --color-border: var(--polo-blue-color);
+  --color-primary: var(--aqua-900);
+  --color-secondary: var(--aqua-700);
+  --color-background: var(--aqua-100);
+  --color-border: var(--aqua-300);
+  --color-container: var(--aqua-000);
 
   --color-accent: var(--aqua-dark-color);
   --color-accent-dark: var(--aqua-color);
 }
 [data-theme="light-sun"] {
-  --color-primary: var(--woodsmoke-color);
-  --color-secondary: var(--blue-bayoux-color);
-  --color-background: var(--foam-color);
-  --color-border: var(--polo-blue-color);
+  --color-primary: var(--aqua-900);
+  --color-secondary: var(--aqua-700);
+  --color-background: var(--aqua-100);
+  --color-border: var(--aqua-300);
+  --color-container: var(--aqua-000);
 
   --color-accent: var(--sun-color-dark);
   --color-accent-dark: var(--sun-color);
 }
 [data-theme="light-vice"] {
-  --color-primary: var(--woodsmoke-color);
-  --color-secondary: var(--blue-bayoux-color);
-  --color-background: var(--foam-color);
-  --color-border: var(--polo-blue-color);
+  --color-primary: var(--aqua-900);
+  --color-secondary: var(--aqua-700);
+  --color-background: var(--aqua-100);
+  --color-border: var(--aqua-300);
+  --color-container: var(--aqua-000);
 
   --color-accent: var(--vice-color-dark);
   --color-accent-dark: var(--vice-color);
@@ -92,6 +114,8 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
+  scroll-padding-top: 88px; 
 }
 
 body {
@@ -103,7 +127,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: all 1s var(--transition-timing);
-  /* border: 1px solid red; */
   max-width: 1920px;
 
 }

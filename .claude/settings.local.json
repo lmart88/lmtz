@@ -6,7 +6,20 @@
       "Bash(npm run *)",
       "Bash(npx tsc *)",
       "WebFetch(domain:lmtz.me)",
-      "Read(//Users/battosai/Dev/lmtz/**)"
+      "Read(//Users/battosai/Dev/lmtz/**)",
+      "Bash(curl -o /tmp/mail_icon.png \"https://www.figma.com/api/mcp/asset/d27de5ca-ef91-4f91-ac82-5c4cd8499165\")",
+      "Bash(curl -o /tmp/linkedin_icon.png \"https://www.figma.com/api/mcp/asset/3a79afc3-e80f-4be4-af3a-999ec7cc3063\")",
+      "Bash(curl -o /tmp/line.png \"https://www.figma.com/api/mcp/asset/c7a668dd-c94f-4dcb-b01b-1793fcc4bf1e\")",
+      "Bash(curl -o /tmp/dot.png \"https://www.figma.com/api/mcp/asset/c76abd0c-eea9-4f91-9100-a329d99505b0\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s http://localhost:5173 -o /dev/null -w \"%{http_code}\\\\n\")",
+      "mcp__plugin_figma_figma__get_screenshot",
+      "Bash(curl -o /tmp/figma_mobile_nav.png \"https://www.figma.com/api/mcp/asset/80f02a93-8efa-4b31-97a7-51fd46c800d7\")",
+      "Bash(curl -s \"https://www.figma.com/api/mcp/asset/0c2538ce-7304-47b8-8af7-434611d92bef\" -o /tmp/menu_icon.svg)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(pkill -f \"vite\")",
+      "Bash(rm -f /tmp/navbar_dev.log)",
+      "Bash(open *)"
     ]
   }
 }
