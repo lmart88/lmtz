@@ -15,7 +15,7 @@ export const projects: Project[] = [
     screenshot: '/assets/screenshot-ziosk.png',
     screenshotAlt: 'AI Insight Engine dashboard showing task management and analytics',
     demoVideo: 'https://lmtz.me/files/demo-ziosk-gem.mp4',
-    url: '/files/casestudy-gem.pdf',
+    url: 'https://3kzuoypi9mvfqrwb.public.blob.vercel-storage.com/casestudy-gem.pdf',
   },
   {
     id: 'cox-automotive',
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     screenshot: '/assets/screenshot-cox.png',
     screenshotAlt: 'Enterprise data export interface showing inventory management table',
     demoVideo: 'https://lmtz.me/files/demo-cox-dataexport.mp4',
-    url: '/files/casestudy-dataexports.pdf'
+    url: 'https://3kzuoypi9mvfqrwb.public.blob.vercel-storage.com/casestudy-dataexports.pdf'
   },
   {
     id: 'nec',
@@ -47,6 +47,6 @@ export const projects: Project[] = [
     screenshot: '/assets/screenshot-nec.png',
     screenshotAlt: 'Passenger verification kiosk showing ID document capture interface',
     demoVideo: 'https://lmtz.me/files/demo-nec-passengerkiosk.mp4',
-    url: '/files/casestudy-passengerkiosk.pdf'
+    url: 'https://3kzuoypi9mvfqrwb.public.blob.vercel-storage.com/casestudy-passengerkiosk.pdf'
   },
 ];
