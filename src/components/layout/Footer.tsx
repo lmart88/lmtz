@@ -73,7 +73,7 @@ export function Footer({ isPlaying, setIsPlaying }: { isPlaying: boolean; setIsP
       {/* Bottom bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 py-4">
         <span className="font-['Lato',sans-serif] font-normal text-base leading-6 text-[var(--color-secondary)] whitespace-nowrap">
-          LMTZ © 2026
+          LMTZ © 2027
         </span>
         <span className="font-['Lato',sans-serif] font-bold text-lg leading-6 text-[var(--color-primary)] whitespace-nowrap">
           Thank You
