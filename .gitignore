@@ -13,8 +13,8 @@ dist-ssr
 *.local
 
 # Editor directories and files
-/.claude/
-/bmad/
+.claude/
+_bmad/
 .vscode/*
 !.vscode/extensions.json
 .idea
